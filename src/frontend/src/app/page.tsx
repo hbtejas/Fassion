@@ -1,357 +1,323 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import ChatMessage from "@/components/ChatMessage";
-import ChatInput from "@/components/ChatInput";
-import ModelPhotoModal from "@/components/ModelPhotoModal";
-import WardrobeDrawer from "@/components/WardrobeDrawer";
-import AgentNetworkModal from "@/components/AgentNetworkModal";
-import { Message, ChatResponse, WardrobeItem } from "@/types";
-import { filesToBase64, fileToBase64, sendMessage, getSession } from "@/lib/api";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import Navbar from "@/components/Navbar";
+import ThreeFashionScene from "@/components/ThreeFashionScene";
+import Card3DTilt from "@/components/Card3DTilt";
 
-export default function Home() {
-  const [modelImage, setModelImage] = useState<File | null>(null);
-  const [modelImagePreview, setModelImagePreview] = useState<string | null>(null);
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [isLoadingHistory, setIsLoadingHistory] = useState(false);
+import { useAuth, DEMO_CREDENTIALS } from "@/context/AuthContext";
 
-  // Modals & Drawers
-  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
-  const [isWardrobeDrawerOpen, setIsWardrobeDrawerOpen] = useState(false);
-  const [isNetworkModalOpen, setIsNetworkModalOpen] = useState(false);
+const FEATURES = [
+  {
+    icon: "💎",
+    title: "Haute Silhouette & Fit Tailoring",
+    desc: "Personalized silhouette matching and custom tailoring recommendations based on body frame, posture, and proportion analysis.",
+    accent: "from-amber-500/20 to-yellow-500/5 border-amber-500/40 text-amber-300",
+    tag: "AI Tailoring",
+  },
 
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  {
+    icon: "✨",
+    title: "Personal Visage & Color Harmonies",
+    desc: "Upload a portrait to compute your undertone, skin radiance, flattering color palettes, and custom styling advice.",
+    accent: "from-purple-500/20 to-indigo-500/5 border-purple-500/40 text-purple-300",
+    tag: "Gemini Vision",
+  },
+  {
+    icon: "🧥",
+    title: "Qdrant Vector Smart Closet",
+    desc: "Sub-50ms cosine similarity search matching retrieved fashion pieces with 512-dimension multimodal CLIP embeddings.",
+    accent: "from-cyan-500/20 to-blue-500/5 border-cyan-500/40 text-cyan-300",
+    tag: "Vector DB",
+  },
+  {
+    icon: "🛍️",
+    title: "Live E-Commerce Finds",
+    desc: "Real-time search scraping and recommending matching products from Amazon, Flipkart, and Meesho within your budget.",
+    accent: "from-emerald-500/20 to-teal-500/5 border-emerald-500/40 text-emerald-300",
+    tag: "Real-Time",
+  },
+  {
+    icon: "📸",
+    title: "Generative Virtual Try-On",
+    desc: "Preview how complete ensembles drape onto your uploaded model photo using advanced multi-agent image synthesis.",
+    accent: "from-rose-500/20 to-pink-500/5 border-rose-500/40 text-rose-300",
+    tag: "VTON Tool",
+  },
+  {
+    icon: "🕸️",
+    title: "Autonomous Agent Orchestrator",
+    desc: "LangGraph hub coordinating 5 specialist spokes: Descriptor, VTON, Recommender, Web Search, and Vector Retrieval.",
+    accent: "from-orange-500/20 to-amber-500/5 border-orange-500/40 text-orange-300",
+    tag: "LangGraph",
+  },
+];
+
+const PROMPTS = [
+  "✨ 'Analyze my skin tone & silhouette and recommend an emerald cocktail gown'",
+  "🛍️ 'Find a velvet blazer under ₹2,999 on Amazon and Flipkart that matches my trousers'",
+  "🍸 'Assemble a gala look combining my black stilettos and silk trench coat'",
+  "💼 'Style a sharp executive boardroom outfit with tailored wide-leg trousers'",
+];
+
+export default function LandingPage() {
+  const { user } = useAuth();
+  const [activePrompt, setActivePrompt] = useState(0);
 
   useEffect(() => {
-    const savedSessionId = localStorage.getItem("fashion_session_id");
-
-    if (savedSessionId) {
-      setSessionId(savedSessionId);
-      loadSessionHistory(savedSessionId);
-    }
+    const timer = setInterval(() => {
+      setActivePrompt((prev) => (prev + 1) % PROMPTS.length);
+    }, 3800);
+    return () => clearInterval(timer);
   }, []);
 
-  useEffect(() => {
-    if (sessionId) {
-      localStorage.setItem("fashion_session_id", sessionId);
-    }
-  }, [sessionId]);
-
-  const handleSetModelImage = (file: File | null) => {
-    setModelImage(file);
-    if (file) {
-      setModelImagePreview(URL.createObjectURL(file));
-    } else {
-      setModelImagePreview(null);
-    }
-  };
-
-  const handleNewChat = () => {
-    localStorage.removeItem("fashion_session_id");
-    setSessionId(null);
-    setMessages([]);
-  };
-
-  const loadSessionHistory = async (sid: string) => {
-    setIsLoadingHistory(true);
-    try {
-      const sessionData = await getSession(sid);
-      if (sessionData && sessionData.messages) {
-        setMessages(
-          sessionData.messages.map((message, index) => ({
-            id: `history-${index}-${Date.now()}`,
-            role: message.role,
-            content: message.content,
-            images: message.images || undefined,
-            analysis: message.analysis || undefined,
-            products: message.products || undefined,
-            timestamp: new Date(),
-          }))
-        );
-      } else {
-        localStorage.removeItem("fashion_session_id");
-        setSessionId(null);
-      }
-    } catch (error) {
-      console.error("Failed to load session", error);
-      localStorage.removeItem("fashion_session_id");
-      setSessionId(null);
-    }
-    setIsLoadingHistory(false);
-  };
-
-  const handleSendMessage = async (content: string, images: File[]) => {
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      role: "user",
-      content: content,
-      images:
-        images.length > 0
-          ? images.map((file, idx) => ({
-              image_id: `local-${idx}`,
-              url: URL.createObjectURL(file),
-              bbox: null,
-              type: "user_provided" as const,
-            }))
-          : undefined,
-      timestamp: new Date(),
-    };
-
-    setMessages((prev) => [...prev, userMessage]);
-    setIsLoading(true);
-
-    try {
-      const imageUrls = images.length > 0 ? await filesToBase64(images) : null;
-      const modelImageBase64 = modelImage ? await fileToBase64(modelImage) : null;
-
-      const response: ChatResponse = await sendMessage({
-        query: content,
-        session_id: sessionId,
-        images: imageUrls,
-        model_image: modelImageBase64,
-      });
-
-      if (response.session_id) {
-        setSessionId(response.session_id);
-      }
-
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: response.answer,
-        images: response.images || undefined,
-        analysis: response.analysis || undefined,
-        products: response.products || undefined,
-        timestamp: new Date(),
-      };
-
-      setMessages((prev) => [...prev, assistantMessage]);
-    } catch (error) {
-      console.error("Error sending message:", error);
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        role: "assistant",
-        content: "I apologize, but I encountered an issue connecting with the styling service. Please check your network or try again.",
-        timestamp: new Date(),
-      };
-      setMessages((prev) => [...prev, errorMessage]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleSelectWardrobeItem = (item: WardrobeItem) => {
-    handleSendMessage(
-      `Please retrieve and style an outfit around my ${item.label} (ID: ${item.id}) from my wardrobe.`,
-      []
-    );
-  };
-
-  const handleDirectAnalyze = () => {
-    handleSendMessage(
-      "Please analyze my skin tone, undertone, and body silhouette from my uploaded photo, and recommend my most flattering color palette and tailoring rules.",
-      modelImage ? [modelImage] : []
-    );
-  };
-
-  useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isLoading]);
-
   return (
-    <div className="flex h-screen flex-col bg-[#07090e] text-[#f1f3f7]">
-      {/* Haute Couture Header */}
-      <header className="sticky top-0 z-30 border-b border-white/10 bg-[#090b12]/80 backdrop-blur-xl px-4 sm:px-8 py-3.5 shadow-lg">
-        <div className="flex items-center justify-between max-w-7xl mx-auto">
-          {/* Logo & Brand */}
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-xl bg-gold-gradient flex items-center justify-center font-serif font-black text-black text-lg shadow-md tracking-wider">
-              AV
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-base sm:text-lg font-serif font-bold tracking-wider text-white">
-                  ATELIER VOGUE
-                </h1>
-                <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#d4af37]/15 text-[#fcebc2] border border-[#d4af37]/30">
-                  Haute AI
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 text-[11px] text-gray-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Engine Active · RTX 3050 · Qdrant Vector</span>
-              </div>
-            </div>
-          </div>
+    <div className="min-h-screen bg-[#07090e] text-white selection:bg-[#d4af37]/30 selection:text-[#fcebc2] overflow-x-hidden">
+      {/* Universal Navbar */}
+      <Navbar />
 
-          {/* Action Buttons */}
-          <div className="flex items-center gap-2.5">
-            {/* Agent Network Modal Button */}
-            <button
-              onClick={() => setIsNetworkModalOpen(true)}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold glass-panel hover:bg-white/10 border-white/10 text-[#fcebc2] transition-all shadow-sm"
-              title="View Multi-Agent Architecture"
-            >
-              <span>🕸️</span>
-              <span className="hidden md:inline">Agent Architecture</span>
-            </button>
+      {/* Hero Section with Interactive 3D WebGL Canvas */}
+      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        {/* Ambient Gradient Flares */}
+        <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-[#d4af37]/15 to-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
+        <div className="absolute top-40 right-10 w-[420px] h-[420px] bg-gradient-to-bl from-cyan-500/15 to-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
 
-            {/* Model Photo Button */}
-            <button
-              onClick={() => setIsPhotoModalOpen(true)}
-              className={`flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all border shadow-sm ${
-                modelImagePreview
-                  ? "bg-[#d4af37]/20 border-[#d4af37] text-[#fcebc2]"
-                  : "glass-panel hover:bg-white/10 border-white/10 text-gray-300"
-              }`}
-            >
-              <span>👤</span>
-              <span className="hidden sm:inline">
-                {modelImagePreview ? "Active Fitting Model ✓" : "Set My Photo"}
-              </span>
-            </button>
-
-            {/* Wardrobe Drawer Button */}
-            <button
-              onClick={() => setIsWardrobeDrawerOpen(true)}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-gold-gradient text-black hover:opacity-90 transition-all shadow-md font-medium"
-            >
-              <span>👗</span>
-              <span>Wardrobe Closet</span>
-            </button>
-
-            {/* New Session Button */}
-            <button
-              onClick={handleNewChat}
-              className="p-2 rounded-xl glass-panel hover:bg-white/10 border-white/10 text-gray-400 hover:text-white transition-all text-xs"
-              title="New Styling Session"
-            >
-              ↺
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Main Experience Body */}
-      <main className="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
-        {isLoadingHistory ? (
-          <div className="flex h-full items-center justify-center">
-            <div className="flex flex-col items-center gap-3">
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#d4af37] border-t-transparent" />
-              <p className="text-xs text-gray-400 font-serif tracking-widest uppercase">
-                Restoring Styling Suite...
-              </p>
-            </div>
-          </div>
-        ) : messages.length === 0 ? (
-          /* Editorial Hero Welcome Canvas */
-          <div className="flex h-full flex-col items-center justify-center text-center max-w-2xl mx-auto px-4">
-            <div className="relative mb-6">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#8c6d17] via-[#d4af37] to-[#fcebc2] p-[1px] shadow-2xl shadow-[#d4af37]/20">
-                <div className="w-full h-full bg-[#090b12] rounded-2xl flex items-center justify-center font-serif text-3xl font-black text-[#d4af37]">
-                  V
-                </div>
-              </div>
-              <span className="absolute -top-1 -right-1 flex h-4 w-4">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#d4af37] opacity-75" />
-                <span className="relative inline-flex rounded-full h-4 w-4 bg-[#d4af37]" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column: Hero Copy & CTA */}
+          <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#d4af37]/20 via-purple-500/15 to-cyan-500/20 border border-[#d4af37]/40 backdrop-blur-md shadow-lg shadow-[#d4af37]/10">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="text-xs font-semibold tracking-wider uppercase text-[#fcebc2]">
+                Lumina Couture Atelier 2026
               </span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-serif font-medium tracking-wide text-white mb-2">
-              Your Personal Haute Couture Stylist
-            </h2>
-            <p className="text-xs sm:text-sm text-gray-400 max-w-lg leading-relaxed mb-6 font-light">
-              Autonomous multi-agent intelligence analyzing skin tone, undertones, and silhouettes, retrieving pieces from your local vector closet, and styling buyable looks on Amazon, Flipkart, and Meesho.
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-extrabold tracking-tight text-white leading-[1.12]">
+              The Premier <span className="text-gradient-gold">Generative AI</span> Haute-Couture Platform
+            </h1>
+
+            <p className="text-base sm:text-lg text-gray-300 max-w-2xl font-light leading-relaxed">
+              Experience personalized styling with bespoke silhouette curation, multi-agent wardrobe retrieval, complexion harmony vectors, and real-time e-commerce intelligence.
             </p>
 
-            {/* Quick-action visual cues */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-lg mb-8 text-left">
-              <div
-                onClick={() => setIsWardrobeDrawerOpen(true)}
-                className="p-3.5 rounded-xl glass-panel border border-white/10 hover:border-[#d4af37]/40 cursor-pointer transition-all group"
-              >
-                <div className="text-lg mb-1 group-hover:scale-110 transition-transform">🧥</div>
-                <div className="text-xs font-semibold text-white mb-0.5">Vector Closet</div>
-                <div className="text-[10px] text-gray-400">23 Fashion-CLIP embedded pieces</div>
-              </div>
+            {/* Interactive Rotating Prompt Preview */}
+            <div className="p-4 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md max-w-xl">
+              <span className="text-[10px] uppercase font-mono tracking-wider text-gray-400 block mb-1">
+                Try asking Lumina:
+              </span>
+              <p className="text-sm font-medium text-[#fcebc2] transition-all duration-300 min-h-[44px] flex items-center">
+                {PROMPTS[activePrompt]}
+              </p>
+            </div>
 
-              <div
-                onClick={() => setIsPhotoModalOpen(true)}
-                className="p-3.5 rounded-xl glass-panel border border-white/10 hover:border-[#d4af37]/40 cursor-pointer transition-all group"
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href="/app"
+                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-sm shadow-xl shadow-[#d4af37]/25 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 group cursor-pointer"
               >
-                <div className="text-lg mb-1 group-hover:scale-110 transition-transform">✨</div>
-                <div className="text-xs font-semibold text-white mb-0.5">Visage & Tone</div>
-                <div className="text-[10px] text-gray-400">Flattering palette & silhouette</div>
-              </div>
+                <span>Launch Stylist Studio</span>
+                <span className="transform group-hover:translate-x-1 transition-transform">→</span>
+              </Link>
 
-              <div
-                onClick={() => handleSendMessage("Find me an emerald green party outfit on Amazon or Meesho suitable for my undertone.", [])}
-                className="p-3.5 rounded-xl glass-panel border border-white/10 hover:border-[#d4af37]/40 cursor-pointer transition-all group"
+              <Link
+                href="/login"
+                className="px-6 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-sm border border-white/10 hover:border-white/25 transition-all flex items-center gap-2"
               >
-                <div className="text-lg mb-1 group-hover:scale-110 transition-transform">🛍️</div>
-                <div className="text-xs font-semibold text-white mb-0.5">Online Finds</div>
-                <div className="text-[10px] text-gray-400">Amazon · Flipkart · Meesho</div>
+                <span>🔑</span>
+                <span>Sign In / Demo Access</span>
+              </Link>
+
+              <Link
+                href="/dashboard"
+                className="px-5 py-3.5 rounded-2xl bg-transparent hover:bg-white/5 text-gray-400 hover:text-white text-sm font-medium transition-all"
+              >
+                Explore Smart Closet →
+              </Link>
+            </div>
+
+            {/* Quick Demo Credentials Reminder */}
+            <div className="flex items-center gap-4 pt-3 text-xs text-gray-400">
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                <span>Admin: <code className="text-[#fcebc2]">admin@luminacouture.ai</code></span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                <span>VIP: <code className="text-[#fcebc2]">vip@luminacouture.ai</code></span>
               </div>
             </div>
           </div>
-        ) : (
-          /* Active Chat Stream */
-          <div className="mx-auto max-w-4xl space-y-2">
-            {messages.map((message) => (
-              <ChatMessage key={message.id} message={message} />
-            ))}
 
-            {/* Stylist Thinking Skeleton */}
-            {isLoading && (
-              <div className="flex justify-start mb-6 animate-in fade-in duration-300">
-                <div className="flex gap-3 max-w-[80%]">
-                  <div className="h-9 w-9 rounded-full bg-gradient-to-br from-[#d4af37] to-[#8c6d17] flex items-center justify-center font-serif font-bold text-black text-xs shadow-md">
-                    AV
+          {/* Right Column: 3D Interactive Three.js Gem Showcase */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
+            <Card3DTilt maxTilt={10} className="w-full">
+              <div className="relative rounded-3xl p-6 bg-gradient-to-b from-[#141824]/90 to-[#0b0e16]/95 border border-[#d4af37]/35 shadow-2xl backdrop-blur-2xl overflow-hidden">
+                <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <span className="text-base">✦</span>
+                    <span className="text-xs font-semibold text-white tracking-widest uppercase">
+                      Interactive 3D Faceted Gem
+                    </span>
                   </div>
-                  <div className="glass-panel rounded-2xl px-5 py-4 border border-white/10 shadow-lg">
-                    <div className="flex items-center gap-2">
-                      <div className="h-2 w-2 rounded-full bg-[#d4af37] animate-ping" />
-                      <span className="text-xs font-medium text-gray-300">
-                        Atelier Stylist is curating your look...
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-gray-500 mt-1">
-                      Searching vector embeddings & composing silhouettes
-                    </p>
-                  </div>
+                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">
+                    WebGL 60FPS
+                  </span>
+                </div>
+
+                <div className="w-full h-[320px] relative">
+                  <ThreeFashionScene className="w-full h-full" />
+                </div>
+
+                <div className="mt-2 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                  <span className="text-gray-400">Move mouse to tilt & rotate</span>
+                  <Link
+                    href="/app"
+                    className="text-[#d4af37] hover:underline font-semibold flex items-center gap-1"
+                  >
+                    <span>Open in Studio</span>
+                    <span>↗</span>
+                  </Link>
                 </div>
               </div>
-            )}
-            <div ref={messagesEndRef} />
+            </Card3DTilt>
           </div>
-        )}
-      </main>
+        </div>
+      </section>
 
-      {/* Floating Bottom Command Bar */}
-      <ChatInput onSendMessage={handleSendMessage} isLoading={isLoading} />
+      {/* Silhouette & Tailoring Showcase Section */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37] font-semibold">
+            Bespoke Styling Engine
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">
+            Personal Visage & Silhouette Intelligence
+          </h2>
+          <p className="text-sm text-gray-400 mt-3 leading-relaxed">
+            Our multi-agent vision framework analyzes body lines, posture harmony, and undertones to engineer custom styling guidelines.
+          </p>
+        </div>
 
-      {/* Modals & Drawers */}
-      <ModelPhotoModal
-        isOpen={isPhotoModalOpen}
-        onClose={() => setIsPhotoModalOpen(false)}
-        previewUrl={modelImagePreview}
-        onSetFile={handleSetModelImage}
-        onAnalyze={handleDirectAnalyze}
-      />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-[#d4af37]/40 transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl mb-4">
+              📐
+            </div>
+            <h4 className="text-base font-serif font-bold text-white mb-2">Precision Silhouette Analysis</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Automatically determines body frame balance (Hourglass, Pear, Rectangle, Athletic, Inverted Triangle) and provides tailored necklines, hemlines, and waist-cinching advice.
+            </p>
+          </div>
 
-      <WardrobeDrawer
-        isOpen={isWardrobeDrawerOpen}
-        onClose={() => setIsWardrobeDrawerOpen(false)}
-        onSelectItem={handleSelectWardrobeItem}
-      />
+          <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-purple-500/40 transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-2xl mb-4">
+              🎨
+            </div>
+            <h4 className="text-base font-serif font-bold text-white mb-2">Flattering Radiance Swatches</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Calculates seasonal color harmonies (Warm Autumn, Cool Winter, Soft Summer, Bright Spring) with interactive color swatches that enhance your natural complexion.
+            </p>
+          </div>
 
-      <AgentNetworkModal
-        isOpen={isNetworkModalOpen}
-        onClose={() => setIsNetworkModalOpen(false)}
-      />
+          <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 transition-all">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl mb-4">
+              ⚡
+            </div>
+            <h4 className="text-base font-serif font-bold text-white mb-2">Direct Marketplace Discovery</h4>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              Connects directly to live marketplaces (Amazon, Flipkart, Meesho) to discover matching luxury and everyday apparel that fits your generated silhouette recommendation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Features Grid with 3D Card Tilt */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37] font-semibold">
+            Atelier Architecture
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">
+            Six Autonomous AI Spokes Powered by LangGraph
+          </h2>
+          <p className="text-sm text-gray-400 mt-3 leading-relaxed">
+            Hover over any card to experience responsive 3D perspective physics.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {FEATURES.map((feat, idx) => (
+            <Card3DTilt key={idx} maxTilt={12}>
+              <div
+                className={`h-full p-6 rounded-3xl border bg-gradient-to-br backdrop-blur-xl transition-all shadow-xl ${feat.accent}`}
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-3xl">{feat.icon}</span>
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-white font-semibold">
+                    {feat.tag}
+                  </span>
+                </div>
+                <h3 className="text-lg font-serif font-bold text-white mb-2">
+                  {feat.title}
+                </h3>
+                <p className="text-xs text-gray-300 leading-relaxed">
+                  {feat.desc}
+                </p>
+              </div>
+            </Card3DTilt>
+          ))}
+        </div>
+      </section>
+
+      {/* Bottom CTA Banner */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-r from-[#d4af37]/20 via-[#1a1e2c] to-purple-900/30 border border-[#d4af37]/40 shadow-2xl relative overflow-hidden">
+          <div className="relative z-10 space-y-5">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#d4af37] font-semibold">
+              Ready for Real-World Haute Couture
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
+              Step Into the Lumina Couture Atelier Today
+            </h2>
+            <p className="text-sm text-gray-300 max-w-xl mx-auto leading-relaxed">
+              Login as Admin or VIP Stylist with 1-click credentials to access your smart closet, personal silhouette styling studio, and multi-agent recommendations.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+              <Link
+                href="/app"
+                className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-sm shadow-xl hover:brightness-110 transition-all cursor-pointer"
+              >
+                Launch Studio Now →
+              </Link>
+              <Link
+                href="/login"
+                className="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
+              >
+                🔑 Sign In / Demo Credentials
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/5 py-8 text-center text-xs text-gray-500">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <span className="text-[#d4af37] font-serif font-bold">LUMINA COUTURE</span>
+            <span>· Next-Gen Generative 3D Fashion</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <Link href="/login" className="hover:text-white transition-colors">Login</Link>
+            <Link href="/app" className="hover:text-white transition-colors">3D Stylist</Link>
+            <Link href="/dashboard" className="hover:text-white transition-colors">Smart Closet</Link>
+            <Link href="/admin" className="hover:text-white transition-colors">Admin Engine</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

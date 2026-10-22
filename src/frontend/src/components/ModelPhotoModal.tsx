@@ -33,7 +33,7 @@ export default function ModelPhotoModal({
         <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
           <div className="flex items-center gap-2">
             <span className="text-xl">✨</span>
-            <h3 className="text-lg font-semibold text-white">Virtual Try-On Fitting Photo</h3>
+            <h3 className="text-lg font-semibold text-white">Styling & Complexion Portrait</h3>
           </div>
           <button
             onClick={onClose}
@@ -71,16 +71,19 @@ export default function ModelPhotoModal({
               </span>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                if (onAnalyze) onAnalyze();
-              }}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#c5a059] hover:from-[#e5c068] hover:to-[#d4af37] text-black font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <span>✨ Analyze Complexion & Silhouette Now</span>
-            </button>
+            <div>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  if (onAnalyze) onAnalyze();
+                }}
+                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#c5a059] hover:from-[#e5c068] hover:to-[#d4af37] text-black font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>✨ Analyze Visage & Complexion</span>
+              </button>
+            </div>
+
 
             <div className="flex gap-2">
               <button

@@ -46,7 +46,7 @@ def get_graph(
         create_analyze_user_appearance(session_id),
         search_ecommerce_products,
     ]
-    tool_node = ToolNode(descriptor_tool)
+    tool_node = ToolNode(descriptor_tool, handle_tool_errors=True)
     tool_descriptions = get_tool_descriptions(descriptor_tool)
 
     workflow.add_node("agent_node", agent_node)
@@ -116,18 +116,40 @@ def invoke_graph(
         "session_id": session_id,
     }
 
-    result = graph.invoke(initial_state)
+    try:
+        result = graph.invoke(initial_state)
+    except Exception as e:
+        print(f"Error executing styling graph: {e}")
+        fallback_msg = (
+            "I'm here to help style your outfit! While retrieving additional catalogue assets, "
+            "I encountered a temporary processing delay. Tell me more about the occasion, vibe, or pieces you'd like to coordinate!"
+        )
+        deps.session_manager.store_message(
+            session_id,
+            user_query=chat_request.query,
+            ai_response=fallback_msg,
+            user_images=user_provided_images if user_provided_images else None,
+            ai_images=None,
+        )
+        return ChatResponse(
+            session_id=session_id,
+            answer=fallback_msg,
+            images=None,
+            analysis=None,
+            products=None,
+        )
 
     ai_result_images = result.get("images", [])
     ai_images = []
     for ai_result_image in ai_result_images:
         img_source = deps.session_manager.get_image_source(session_id, ai_result_image.image_id)
-        ai_images.append(ImageResult(
-            image_id=ai_result_image.image_id,
-            url=img_source.path,
-            bbox=img_source.bbox,
-            type=ai_result_image.type,
-        ))
+        if img_source:
+            ai_images.append(ImageResult(
+                image_id=ai_result_image.image_id,
+                url=img_source.path,
+                bbox=img_source.bbox,
+                type=ai_result_image.type,
+            ))
 
     session_obj = deps.session_manager.get_session(session_id)
     analysis = result.get("analysis") or getattr(session_obj, "latest_analysis", None)

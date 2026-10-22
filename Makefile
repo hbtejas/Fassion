@@ -1,7 +1,10 @@
-.PHONY: start-backend start-frontend
+.PHONY: start-backend start-frontend start-qdrant
+
+start-qdrant:
+	./qdrant/qdrant.exe
 
 start-backend:
-	docker compose up -d && uv run uvicorn src.backend.app.main:app --reload --host 0.0.0.0 --port 8000
+	.venv/Scripts/python.exe -m uvicorn src.backend.app.main:app --host 0.0.0.0 --port 8000
 
 start-frontend:
-	cd src/frontend && npm run dev
+	cd src/frontend && npm run dev

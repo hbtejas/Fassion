@@ -145,9 +145,14 @@ export const ProfileAnalysisCard: React.FC<ProfileAnalysisCardProps> = ({ analys
 
             {/* Color Harmonies */}
             <div className="mb-4">
-                <span className="block text-[11px] uppercase tracking-wider text-white/50 mb-2 font-medium">
-                    Flattering Color Palette (Radiance Enhancers)
-                </span>
+                <div className="flex items-center justify-between mb-2">
+                    <span className="block text-[11px] uppercase tracking-wider text-white/50 font-medium">
+                        Flattering Color Harmonies
+                    </span>
+                    <span className="text-[10px] text-[#d4af37] flex items-center gap-1">
+                        <span>✨</span> Curated Palette
+                    </span>
+                </div>
                 <div className="flex flex-wrap gap-2">
                     {analysis.flattering_colors.map((color, idx) => {
                         const swatch = getColorSwatch(color);
@@ -166,6 +171,7 @@ export const ProfileAnalysisCard: React.FC<ProfileAnalysisCardProps> = ({ analys
                     })}
                 </div>
             </div>
+
 
             {/* Colors to avoid */}
             {analysis.colors_to_avoid && analysis.colors_to_avoid.length > 0 && (

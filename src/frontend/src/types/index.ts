@@ -8,9 +8,10 @@ export interface ChatRequest {
 export interface ImageResult {
     image_id: string;
     url: string;
-    bbox: [number, number, number, number] | null;
-    type: "user_provided" | "retrieved" | "virtual_try_on";
+    bbox?: [number, number, number, number] | null;
+    type: "user_provided" | "retrieved" | "virtual_try_on" | string;
 }
+
 
 export interface SkinToneBodyAnalysis {
     skin_tone: string;
@@ -45,8 +46,9 @@ export interface Message {
     images?: ImageResult[];
     analysis?: SkinToneBodyAnalysis | null;
     products?: ECommerceProduct[] | null;
-    timestamp: Date;
+    timestamp: Date | string;
 }
+
 
 export interface MessageHistory {
     role: "user" | "assistant";

@@ -98,10 +98,11 @@ export default function ChatMessage({ message }: ChatMessageProps) {
               <span className="text-xs font-medium text-gray-400">
                 {isUser ? "You" : "Atelier Stylist"}
               </span>
-              <span className="text-[10px] text-gray-500">
+              <span className="text-[10px] text-gray-500" suppressHydrationWarning>
                 {new Date(message.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               </span>
             </div>
+
 
             <div
               className={`rounded-2xl px-5 py-4 text-sm shadow-lg ${
@@ -160,8 +161,10 @@ export default function ChatMessage({ message }: ChatMessageProps) {
                             {img.type.replace("_", " ")}
                           </span>
                         </div>
-                        <div className="absolute top-1.5 right-1.5 opacity-0 group-hover/img:opacity-100 transition-opacity bg-black/70 rounded-full p-1 text-white text-[10px]">
-                          🔍
+                        <div className="absolute top-1.5 right-1.5 flex items-center gap-1 opacity-0 group-hover/img:opacity-100 transition-opacity">
+                          <div className="bg-black/70 rounded-full p-1 text-white text-[10px]">
+                            🔍
+                          </div>
                         </div>
                       </div>
                     ))}

@@ -1,5 +1,5 @@
 from typing import List
-from torch import torch
+import torch
 from langsmith import traceable
 from src.backend.app.models.schemas import ImageSource
 from qdrant_client import QdrantClient
@@ -17,7 +17,14 @@ from src.backend.app.dependencies import deps
     },
 )
 def get_text_features(model: CLIPModel, processor: CLIPProcessor, text_query: list[str]):
-    text_inputs = processor.tokenizer(text=text_query, return_tensors="pt", padding=True)
+    if not text_query:
+        return []
+    if isinstance(text_query, str):
+        text_query = [text_query]
+    cleaned = [str(q).strip() for q in text_query if str(q).strip()]
+    if not cleaned:
+        return []
+    text_inputs = processor.tokenizer(text=cleaned, return_tensors="pt", padding=True)
     device = next(model.parameters()).device
     input_ids = text_inputs["input_ids"].to(device)
     attention_mask = text_inputs["attention_mask"].to(device)
@@ -31,17 +38,28 @@ def get_text_features(model: CLIPModel, processor: CLIPProcessor, text_query: li
     run_type="retriever",
 )
 def retrieve_item(text_features: List[float], q_client: QdrantClient, top_k: int = 1):
+    if not text_features:
+        return []
     payloads = []
     for text_feature in text_features:
-        payloads.append(
-            q_client.query_points(
+        try:
+            res = q_client.query_points(
                 collection_name=settings.collection_name,
                 query=text_feature,
                 with_payload=True,
                 limit=top_k,
-            ).points[0].payload)
+            )
+            if res and res.points:
+                payloads.append(res.points[0].payload)
+        except Exception as e:
+            print(f"Error querying Qdrant: {e}")
+            continue
 
-    images = [ImageSource(path=item["image_url"], bbox=item["bbox"]) for item in payloads]
+    images = [
+        ImageSource(path=item["image_url"], bbox=tuple(item["bbox"]) if item.get("bbox") else None)
+        for item in payloads
+        if "image_url" in item
+    ]
 
     return images
 
@@ -73,12 +91,29 @@ def create_retrieve_item_from_wardrobe(
             item_list: List of item names.
 
         Returns:
-            A dictionary with item name as the key and image id as the value.
+            A string describing retrieved items with image ids.
         """
-        text_features = get_text_features(model, processor, item_list)
-        images = retrieve_item(text_features, q_client, top_k=1)
-        image_ids = [deps.session_manager.store_image_source(session_id, image) for image in images]
-        parsed_retrieved_items = parse_retrieved_items(image_ids, item_list)
-        return parsed_retrieved_items
+        try:
+            if not item_list:
+                return "No items specified to retrieve from wardrobe."
+            if isinstance(item_list, str):
+                item_list = [item_list]
+            cleaned_items = [str(item).strip() for item in item_list if str(item).strip()]
+            if not cleaned_items:
+                return "No valid item names provided."
+
+            text_features = get_text_features(model, processor, cleaned_items)
+            if not text_features:
+                return "Could not compute feature embeddings for the requested items."
+
+            images = retrieve_item(text_features, q_client, top_k=1)
+            if not images:
+                return "No matching clothing items found in the wardrobe."
+
+            image_ids = [deps.session_manager.store_image_source(session_id, image) for image in images]
+            parsed_retrieved_items = parse_retrieved_items(image_ids, cleaned_items)
+            return parsed_retrieved_items
+        except Exception as e:
+            return f"Error retrieving items from wardrobe: {str(e)}"
 
     return retrieve_item_from_wardrobe

@@ -82,20 +82,22 @@ export default function ChatInput({
         {selectedImages.length > 0 && (
           <div className="flex flex-wrap gap-2.5 p-2 rounded-xl bg-white/[0.03] border border-white/5">
             {selectedImages.map((file, index) => (
-              <div key={index} className="relative group/pill">
+              <div key={index} className="relative group/pill flex items-center gap-1.5 p-1 rounded-xl bg-black/40 border border-white/10">
                 <img
                   src={URL.createObjectURL(file)}
                   alt={`Upload ${index + 1}`}
-                  className="h-14 w-14 rounded-lg object-cover border border-white/10"
+                  className="h-12 w-12 rounded-lg object-cover border border-white/10"
                 />
                 <button
                   type="button"
                   onClick={() => removeImage(index)}
-                  className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-white text-[10px] font-bold shadow-md hover:bg-red-600"
+                  className="px-1.5 py-1 text-[10px] text-gray-400 hover:text-red-400 transition-colors"
+                  title="Remove image"
                 >
                   ✕
                 </button>
               </div>
+
             ))}
           </div>
         )}
