@@ -89,7 +89,7 @@ def agent_node(state: State) -> dict:
         except Exception as fallback_err:
             print(f"Direct completion fallback failed: {fallback_err}")
             response = AgentResponse(
-                answer="I am your Lumina Couture AI Stylist. Tell me about the event, colors, or silhouettes you wish to explore and I will style you immediately!",
+                answer="I am your Fashion Pro dedicated AI Stylist. I specialize exclusively in fashion, outfits, styling, and wardrobe intelligence. Please ask me about fashion recommendations, outfit coordination, or styling pieces from your smart closet!",
                 final_answer=True,
                 tool_calls=[],
                 images=[],

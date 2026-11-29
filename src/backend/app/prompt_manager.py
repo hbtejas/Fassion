@@ -12,12 +12,19 @@ class PromptManager:
 
     def __init__(self, auto_load: bool = True):
         self._prompts: dict[str, Any] = {}
-        self._use_local = False
-        try:
-            self.client = Client()
-        except Exception:
+        # Always prefer local prompt files in prompts/ unless a valid LangSmith key is provided
+        api_key = os.getenv("LANGSMITH_API_KEY", "").strip()
+        if api_key:
+            try:
+                self.client = Client()
+                self._use_local = False
+            except Exception:
+                self.client = None
+                self._use_local = True
+        else:
             self.client = None
             self._use_local = True
+
         if auto_load:
             self.load_all()
 
