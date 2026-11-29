@@ -23,7 +23,6 @@ I am your **Autonomous Fashion Pro Stylist & Silhouette Architect**, coordinatin
 * **Complexion & Silhouette Analysis**: Upload your reference photo to compute undertones, radiance, and flattering tailoring guidelines.
 * **Smart Closet Curation**: Match pieces from your indexed wardrobe with 512-dimension CLIP embeddings.
 * **Live Marketplace Discovery**: Fetch matching designer apparel from **Amazon, Flipkart, and Meesho**.
-* **Generative Virtual Try-On**: Visualize curated ensembles draped onto your model profile.
 
 *Upload your reference photo or select a quick prompt below to begin!*`,
   timestamp: "2026-10-18T18:00:00.000Z",

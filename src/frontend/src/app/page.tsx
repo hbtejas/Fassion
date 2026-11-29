@@ -35,14 +35,14 @@ const FEATURES = [
   },
   {
     icon: "⬢",
-    title: "Generative Virtual Try-On",
-    desc: "Preview how complete ensembles drape onto your uploaded model photo using advanced multi-agent synthesis.",
-    tag: "VTON Engine",
+    title: "Capsule Wardrobe Architect",
+    desc: "Assemble cohesive multi-piece outfits combining your existing closet items with newly discovered fashion finds.",
+    tag: "Styling Hub",
   },
   {
     icon: "❖",
     title: "Autonomous Agent Orchestrator",
-    desc: "LangGraph hub coordinating 5 specialist spokes: Descriptor, VTON, Recommender, Web Search, and Vector Retrieval.",
+    desc: "LangGraph hub coordinating specialist spokes: Descriptor, Recommender, Web Search, and Vector Retrieval.",
     tag: "LangGraph",
   },
 ];
@@ -232,7 +232,7 @@ export default function LandingPage() {
             Autonomous Multi-Agent Architecture
           </h2>
           <p className="font-onest text-sm text-[#44464A] mt-3 leading-[20px]">
-            Fashion Pro LangGraph orchestrator managing five specialist tools for recommendation, vector search, and virtual try-on.
+            Fashion Pro LangGraph orchestrator managing specialist tools for recommendation, vector search, and marketplace discovery.
           </p>
         </div>
 

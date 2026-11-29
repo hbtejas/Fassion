@@ -17,7 +17,7 @@ const NODES = [
     id: "vton",
     name: "VTON Tool",
     icon: "📷",
-    desc: "Generative Virtual Try-On synthesis on user portrait",
+    desc: "Generative portrait styling and silhouette preview",
     tech: "Gemini 3 Pro Image",
   },
   {

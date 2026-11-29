@@ -44,7 +44,7 @@ export default function ModelPhotoModal({
         </div>
 
         <p className="font-onest text-sm text-[#44464A] mb-5 leading-[20px]">
-          Upload a portrait or full-body photo. The Fashion Pro styling engine analyzes undertones, silhouette proportions, and draping for virtual try-on.
+          Upload a portrait or full-body photo. The Fashion Pro styling engine analyzes undertones, silhouette proportions, and custom fit guidelines.
         </p>
 
         <input
