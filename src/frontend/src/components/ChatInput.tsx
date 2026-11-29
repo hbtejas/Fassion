@@ -9,7 +9,7 @@ interface ChatInputProps {
 }
 
 const SUGGESTIONS = [
-  { label: "✨ Skin Tone & Silhouette", prompt: "Analyze my skin tone and body type from my uploaded photo, and recommend flattering colors and tailoring guidelines." },
+  { label: "✨ Complexion & Silhouette", prompt: "Analyze my skin tone and body type from my uploaded photo, and recommend flattering colors and tailoring guidelines." },
   { label: "🛍️ Shop Amazon & Flipkart", prompt: "Find a flattering emerald green party dress on Amazon, Flipkart, or Meesho that suits my skin tone and frame." },
   { label: "👗 Meesho Cocktail & Party", prompt: "Search Meesho and Amazon for an elegant cocktail outfit tailored for my silhouette." },
   { label: "🍸 Evening Gala Closet", prompt: "Recommend an elegant evening gala outfit with shoes and a stylish coat from my wardrobe." },
@@ -57,12 +57,17 @@ export default function ChatInput({
   };
 
   const handleSuggestionClick = (prompt: string) => {
-    setMessage(prompt);
-    textareaRef.current?.focus();
+    if (isLoading) return;
+    onSendMessage(prompt, selectedImages);
+    setMessage("");
+    setSelectedImages([]);
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+    }
   };
 
   return (
-    <div className="border-t border-white/10 bg-[#0a0d14]/90 backdrop-blur-xl p-4 sm:p-5">
+    <div className="border-t border-[#DADADE] bg-[#EEF0ED] p-4 sm:p-5">
       <div className="max-w-4xl mx-auto space-y-3">
         {/* Quick Suggestion Chips */}
         <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
@@ -71,7 +76,7 @@ export default function ChatInput({
               key={idx}
               type="button"
               onClick={() => handleSuggestionClick(s.prompt)}
-              className="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-white/[0.04] hover:bg-[#d4af37]/15 border border-white/10 hover:border-[#d4af37]/40 text-gray-300 hover:text-[#fcebc2] transition-all cursor-pointer shadow-sm"
+              className="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-onest font-medium bg-[#F0F1EF] hover:bg-[#E4E0D5] border border-[#DADADE] hover:border-[#527475] text-[#44464A] hover:text-[#1A1A1A] transition-all cursor-pointer shadow-sm"
             >
               {s.label}
             </button>
@@ -80,30 +85,29 @@ export default function ChatInput({
 
         {/* Selected Image Pills */}
         {selectedImages.length > 0 && (
-          <div className="flex flex-wrap gap-2.5 p-2 rounded-xl bg-white/[0.03] border border-white/5">
+          <div className="flex flex-wrap gap-2.5 p-2 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE]">
             {selectedImages.map((file, index) => (
-              <div key={index} className="relative group/pill flex items-center gap-1.5 p-1 rounded-xl bg-black/40 border border-white/10">
+              <div key={index} className="relative group/pill flex items-center gap-1.5 p-1 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
                 <img
                   src={URL.createObjectURL(file)}
                   alt={`Upload ${index + 1}`}
-                  className="h-12 w-12 rounded-lg object-cover border border-white/10"
+                  className="h-10 w-10 rounded-[5px] object-cover border border-[#DADADE]"
                 />
                 <button
                   type="button"
                   onClick={() => removeImage(index)}
-                  className="px-1.5 py-1 text-[10px] text-gray-400 hover:text-red-400 transition-colors"
+                  className="px-1.5 py-1 text-[10px] text-[#64646E] hover:text-[#1A1A1A] transition-colors cursor-pointer"
                   title="Remove image"
                 >
                   ✕
                 </button>
               </div>
-
             ))}
           </div>
         )}
 
         {/* Main Input Bar */}
-        <form onSubmit={handleSubmit} className="flex items-end gap-2.5 glass-panel rounded-2xl p-2 sm:p-2.5 shadow-2xl border-white/10 focus-within:border-[#d4af37]/50 transition-colors">
+        <form onSubmit={handleSubmit} className="flex items-end gap-2.5 bg-[#FFFFFF] rounded-[16px] p-2 sm:p-2.5 shadow-[0px_18px_55px_-32px_rgba(55,55,60,0.24)] border border-[#DADADE] focus-within:border-[#527475] transition-colors">
           <input
             type="file"
             ref={fileInputRef}
@@ -116,11 +120,11 @@ export default function ChatInput({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            title="Attach inspiration or item images"
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-gray-300 hover:text-white transition-all border border-white/5"
+            title="Attach reference portrait or item images"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[6px] bg-[#F0F1EF] hover:bg-[#E4E0D5] text-[#44464A] hover:text-[#1A1A1A] transition-all border border-[#DADADE] cursor-pointer"
             disabled={isLoading}
           >
-            📸
+            📷
           </button>
 
           <textarea
@@ -133,26 +137,26 @@ export default function ChatInput({
               e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`;
             }}
             onKeyDown={handleKeyDown}
-            placeholder="Ask your stylist (e.g. 'Style an outfit with black shoes from my closet')..."
-            className="flex-1 max-h-32 bg-transparent px-2 py-2 text-sm text-white placeholder:text-gray-500 focus:outline-none resize-none leading-relaxed"
+            placeholder="Ask your Fashion Pro stylist (e.g. 'Style an outfit with black shoes from my closet')..."
+            className="flex-1 max-h-32 bg-transparent px-2 py-2 text-sm font-onest text-[#1A1A1A] placeholder:text-[#64646E] focus:outline-none resize-none leading-relaxed"
             disabled={isLoading}
           />
 
           <button
             type="submit"
             disabled={isLoading || (!message.trim() && selectedImages.length === 0)}
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gold-gradient text-black font-bold shadow-md hover:brightness-110 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-[6px] bg-[#1A1A1A] hover:bg-[#44464A] text-[#FFFFFF] font-exo2 font-semibold shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
           >
             {isLoading ? (
-              <div className="h-4 w-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+              <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
             ) : (
-              "➤"
+              "→"
             )}
           </button>
         </form>
 
-        <p className="text-[11px] text-center text-gray-500">
-          Powered by Gemini 3.1 & Qdrant Vector Wardrobe · Press <kbd className="px-1 py-0.5 rounded bg-white/10 text-gray-400">Enter</kbd> to consult
+        <p className="font-exo2 text-[10px] text-center text-[#64646E]">
+          Powered by Gemini 3.1 & Qdrant Vector Engine · Press <kbd className="px-1 py-0.5 rounded bg-[#F0F1EF] border border-[#DADADE] text-[#44464A]">Enter</kbd> to submit
         </p>
       </div>
     </div>

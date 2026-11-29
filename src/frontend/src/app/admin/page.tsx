@@ -8,8 +8,6 @@ import { useAuth } from "@/context/AuthContext";
 import { getWardrobe, seedWardrobe } from "@/lib/api";
 import { WardrobeItem } from "@/types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-
 interface QdrantStats {
   collection: string;
   points_count: number;
@@ -65,7 +63,6 @@ export default function AdminPage() {
         });
       }
     } catch {
-      // Qdrant directly not accessible from browser, fallback
       setQdrantStats({
         collection: "ctl_sample_5",
         points_count: items.length || 23,
@@ -101,29 +98,29 @@ export default function AdminPage() {
   const categories = Array.from(new Set(items.map((i) => i.label)));
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-[#f1f3f7] selection:bg-[#d4af37]/30 selection:text-[#fcebc2]">
+    <div className="min-h-screen bg-[#EEF0ED] text-[#1A1A1A] font-onest selection:bg-[#E4E0D5] selection:text-[#1A1A1A]">
       {/* Universal Navbar */}
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Admin Header Banner */}
-        <div className="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-purple-950/40 via-[#121522]/95 to-[#090b12]/95 border border-purple-500/35 shadow-2xl backdrop-blur-xl">
+        <div className="relative rounded-[16px] p-6 sm:p-8 bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)]">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-[#d4af37] flex items-center justify-center text-2xl shadow-xl shadow-purple-600/20">
+              <div className="w-12 h-12 rounded-[6px] bg-[#1A1A1A] flex items-center justify-center text-xl text-white font-exo2">
                 ⚡
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white">
-                    Lumina Admin & Intelligence Hub
+                  <h1 className="font-prata text-2xl sm:text-3xl font-normal text-[#1A1A1A]">
+                    Fashion Pro Admin & Intelligence Hub
                   </h1>
-                  <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  <span className="font-exo2 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[5px] bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]">
                     DIRECTOR ACCESS
                   </span>
                 </div>
-                <p className="text-xs text-gray-400 mt-1">
-                  Manage Qdrant vectors, index new datasets, and oversee multi-agent status.
+                <p className="font-onest text-xs text-[#64646E] mt-1">
+                  Manage Qdrant vector collections, ingest dataset benchmarks, and monitor multi-agent routing.
                 </p>
               </div>
             </div>
@@ -134,15 +131,15 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={handleSwitchToAdmin}
-                  className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-1.5"
+                  className="btn-fashn-primary px-4 py-2 rounded-[6px] text-xs"
                 >
                   <span>🔑</span>
                   <span>Elevate to Admin (1-Click)</span>
                 </button>
               ) : (
-                <span className="px-3.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Authenticated Director: {user?.name}</span>
+                <span className="px-3 py-1.5 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] text-[#527475] font-onest text-xs font-medium flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />
+                  <span>Authenticated: {user?.name}</span>
                 </span>
               )}
             </div>
@@ -150,15 +147,15 @@ export default function AdminPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex gap-2 p-1 rounded-2xl bg-white/[0.03] border border-white/10 max-w-lg">
+        <div className="flex gap-1.5 p-1 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] max-w-lg">
           {(["overview", "wardrobe", "qdrant", "credentials"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold capitalize transition-all ${
+              className={`flex-1 py-1.5 px-3 rounded-[5px] font-onest text-xs font-medium capitalize transition-all cursor-pointer ${
                 activeTab === tab
-                  ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md font-bold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
+                  ? "bg-[#1A1A1A] text-[#FFFFFF] shadow-sm"
+                  : "text-[#64646E] hover:text-[#1A1A1A] hover:bg-[#F0F1EF]"
               }`}
             >
               {tab === "overview" ? "Overview" : tab === "wardrobe" ? `Closet (${items.length})` : tab === "qdrant" ? "Qdrant DB" : "Credentials"}
@@ -170,57 +167,57 @@ export default function AdminPage() {
         {activeTab === "overview" && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <Card3DTilt maxTilt={8}>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/15 to-transparent border border-purple-500/30">
-                  <span className="text-2xl mb-2 block">🧥</span>
-                  <div className="text-2xl font-bold text-white">{items.length}</div>
-                  <p className="text-xs text-gray-400 mt-0.5">Total Wardrobe Points</p>
+              <Card3DTilt maxTilt={6}>
+                <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm hover:border-[#527475] transition-all">
+                  <span className="text-xl mb-1.5 block text-[#527475]">🧥</span>
+                  <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">{items.length}</div>
+                  <p className="font-onest text-xs text-[#64646E] mt-0.5">Total Wardrobe Points</p>
                 </div>
               </Card3DTilt>
 
-              <Card3DTilt maxTilt={8}>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-[#d4af37]/15 to-transparent border border-[#d4af37]/30">
-                  <span className="text-2xl mb-2 block">📂</span>
-                  <div className="text-2xl font-bold text-white">{categories.length}</div>
-                  <p className="text-xs text-gray-400 mt-0.5">Categories Registered</p>
+              <Card3DTilt maxTilt={6}>
+                <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm hover:border-[#527475] transition-all">
+                  <span className="text-xl mb-1.5 block text-[#527475]">📂</span>
+                  <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">{categories.length}</div>
+                  <p className="font-onest text-xs text-[#64646E] mt-0.5">Categories Registered</p>
                 </div>
               </Card3DTilt>
 
-              <Card3DTilt maxTilt={8}>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-cyan-500/15 to-transparent border border-cyan-500/30">
-                  <span className="text-2xl mb-2 block">⚡</span>
-                  <div className="text-2xl font-bold text-white">512-dim</div>
-                  <p className="text-xs text-gray-400 mt-0.5">Fashion-CLIP Embeddings</p>
+              <Card3DTilt maxTilt={6}>
+                <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm hover:border-[#527475] transition-all">
+                  <span className="text-xl mb-1.5 block text-[#527475]">⚡</span>
+                  <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">512-dim</div>
+                  <p className="font-onest text-xs text-[#64646E] mt-0.5">Fashion-CLIP Embeddings</p>
                 </div>
               </Card3DTilt>
 
-              <Card3DTilt maxTilt={8}>
-                <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-500/15 to-transparent border border-emerald-500/30">
-                  <span className="text-2xl mb-2 block">🟢</span>
-                  <div className="text-2xl font-bold text-white">Active (Port 6333)</div>
-                  <p className="text-xs text-gray-400 mt-0.5">Qdrant Vector Engine</p>
+              <Card3DTilt maxTilt={6}>
+                <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm hover:border-[#527475] transition-all">
+                  <span className="text-xl mb-1.5 block text-[#527475]">✦</span>
+                  <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">Active (Port 6333)</div>
+                  <p className="font-onest text-xs text-[#64646E] mt-0.5">Qdrant Vector Engine</p>
                 </div>
               </Card3DTilt>
             </div>
 
             {/* Quick Actions Card */}
-            <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
-              <h3 className="text-base font-serif font-bold text-white">
+            <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm space-y-4">
+              <h3 className="font-prata text-base text-[#1A1A1A] font-normal">
                 Vector Ingestion & Seeding
               </h3>
-              <p className="text-xs text-gray-300">
-                Load benchmark items from the dataset directly into Qdrant for immediate multimodal discovery.
+              <p className="font-onest text-xs text-[#44464A]">
+                Load benchmark items from dataset directly into Qdrant for immediate multimodal discovery.
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={handleSeed}
                   disabled={seeding}
-                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-xs shadow-md hover:brightness-110 disabled:opacity-50 transition-all flex items-center gap-2"
+                  className="btn-fashn-primary px-5 py-2.5 rounded-[6px] text-xs"
                 >
                   {seeding ? (
                     <>
-                      <div className="w-3.5 h-3.5 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                      <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       <span>Ingesting Dataset Vectors...</span>
                     </>
                   ) : (
@@ -231,14 +228,14 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={fetchData}
-                  className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold border border-white/10 transition-all"
+                  className="btn-fashn-secondary px-4 py-2.5 rounded-[6px] text-xs"
                 >
                   ↻ Refresh Collection
                 </button>
               </div>
 
               {seedMsg && (
-                <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs">
+                <div className="p-3 rounded-[6px] bg-[#E4E0D5] border border-[#DADADE] text-[#527475] font-onest text-xs">
                   {seedMsg}
                 </div>
               )}
@@ -249,51 +246,51 @@ export default function AdminPage() {
         {/* Credentials Tab */}
         {activeTab === "credentials" && (
           <div className="space-y-6 max-w-3xl">
-            <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
-              <h3 className="text-lg font-serif font-bold text-white">
+            <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm space-y-4">
+              <h3 className="font-prata text-lg text-[#1A1A1A] font-normal">
                 Application Access Credentials
               </h3>
-              <p className="text-xs text-gray-400">
-                Both accounts can be used to log in at <Link href="/login" className="text-[#d4af37] underline">/login</Link> with 1-click auto-fill buttons.
+              <p className="font-onest text-xs text-[#64646E]">
+                Both accounts can be used to log in at <Link href="/login" className="text-[#527475] underline font-medium">/login</Link> with 1-click auto-fill buttons.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 {/* Admin Card */}
-                <div className="p-5 rounded-2xl bg-purple-950/20 border border-purple-500/40 space-y-2">
+                <div className="p-5 rounded-[16px] bg-[#F0F1EF] border border-[#DADADE] space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-purple-300 uppercase tracking-wider">
+                    <span className="font-exo2 text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider">
                       Administrator
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200">
-                      Full Privileges
+                    <span className="font-exo2 text-[10px] px-2 py-0.5 rounded-[5px] bg-[#FFFFFF] text-[#527475] border border-[#DADADE]">
+                      Director
                     </span>
                   </div>
-                  <div className="text-sm font-semibold text-white">Elena Vance (Director)</div>
-                  <div className="p-2.5 rounded-xl bg-black/40 font-mono text-xs text-gray-300 space-y-1">
-                    <div>Email: <span className="text-[#fcebc2]">admin@luminacouture.ai</span></div>
-                    <div>Pass: <span className="text-emerald-400">admin123</span></div>
+                  <div className="font-onest text-sm font-medium text-[#1A1A1A]">Elena Vance (Director)</div>
+                  <div className="p-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] font-exo2 text-xs text-[#44464A] space-y-1">
+                    <div>Email: <span className="text-[#1A1A1A] font-medium">admin@luminacouture.ai</span></div>
+                    <div>Pass: <span className="text-[#527475] font-medium">admin123</span></div>
                   </div>
-                  <p className="text-[11px] text-gray-400">
-                    Access to Vector DB, collection health, and dataset ingestion.
+                  <p className="font-onest text-[11px] text-[#64646E]">
+                    Full access to Vector DB, collection health, and dataset ingestion.
                   </p>
                 </div>
 
                 {/* VIP User Card */}
-                <div className="p-5 rounded-2xl bg-amber-950/20 border border-amber-500/40 space-y-2">
+                <div className="p-5 rounded-[16px] bg-[#F0F1EF] border border-[#DADADE] space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#d4af37] uppercase tracking-wider">
+                    <span className="font-exo2 text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider">
                       VIP Stylist Client
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#d4af37]/20 text-[#d4af37]">
-                      Client Studio
+                    <span className="font-exo2 text-[10px] px-2 py-0.5 rounded-[5px] bg-[#FFFFFF] text-[#527475] border border-[#DADADE]">
+                      Client
                     </span>
                   </div>
-                  <div className="text-sm font-semibold text-white">Camille Laurent</div>
-                  <div className="p-2.5 rounded-xl bg-black/40 font-mono text-xs text-gray-300 space-y-1">
-                    <div>Email: <span className="text-[#fcebc2]">vip@luminacouture.ai</span></div>
-                    <div>Pass: <span className="text-emerald-400">user123</span></div>
+                  <div className="font-onest text-sm font-medium text-[#1A1A1A]">Camille Laurent</div>
+                  <div className="p-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] font-exo2 text-xs text-[#44464A] space-y-1">
+                    <div>Email: <span className="text-[#1A1A1A] font-medium">vip@luminacouture.ai</span></div>
+                    <div>Pass: <span className="text-[#527475] font-medium">user123</span></div>
                   </div>
-                  <p className="text-[11px] text-gray-400">
+                  <p className="font-onest text-[11px] text-[#64646E]">
                     Access to AI styling studio, skin-tone harmony vectors, and personal closet.
                   </p>
                 </div>
@@ -305,34 +302,34 @@ export default function AdminPage() {
         {/* Qdrant DB Tab */}
         {activeTab === "qdrant" && (
           <div className="space-y-4 max-w-3xl">
-            <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/10 space-y-4">
-              <h3 className="text-base font-serif font-bold text-white">
+            <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm space-y-4">
+              <h3 className="font-prata text-base text-[#1A1A1A] font-normal">
                 Live Qdrant Configuration
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-xs">
-                <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                  <span className="text-[10px] text-gray-500 uppercase block">Host</span>
-                  <span className="text-white">localhost:6333</span>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-exo2 text-xs">
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
+                  <span className="text-[10px] text-[#64646E] uppercase block">Host</span>
+                  <span className="text-[#1A1A1A] font-medium">localhost:6333</span>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                  <span className="text-[10px] text-gray-500 uppercase block">Collection</span>
-                  <span className="text-white">ctl_sample_5</span>
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
+                  <span className="text-[10px] text-[#64646E] uppercase block">Collection</span>
+                  <span className="text-[#1A1A1A] font-medium">ctl_sample_5</span>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                  <span className="text-[10px] text-gray-500 uppercase block">Vector Metric</span>
-                  <span className="text-emerald-400">Cosine (512d)</span>
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
+                  <span className="text-[10px] text-[#64646E] uppercase block">Vector Metric</span>
+                  <span className="text-[#527475] font-medium">Cosine (512d)</span>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                  <span className="text-[10px] text-gray-500 uppercase block">Status</span>
-                  <span className="text-emerald-400 font-bold">Healthy (Green)</span>
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
+                  <span className="text-[10px] text-[#64646E] uppercase block">Status</span>
+                  <span className="text-[#527475] font-medium">Healthy (Active)</span>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                  <span className="text-[10px] text-gray-500 uppercase block">Points Indexed</span>
-                  <span className="text-white">{items.length} Points</span>
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
+                  <span className="text-[10px] text-[#64646E] uppercase block">Points Indexed</span>
+                  <span className="text-[#1A1A1A] font-medium">{items.length} Points</span>
                 </div>
-                <div className="p-3 rounded-xl bg-black/40 border border-white/5">
-                  <span className="text-[10px] text-gray-500 uppercase block">Engine Type</span>
-                  <span className="text-white">Qdrant v1.19</span>
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE]">
+                  <span className="text-[10px] text-[#64646E] uppercase block">Engine Type</span>
+                  <span className="text-[#1A1A1A] font-medium">Qdrant Vector DB</span>
                 </div>
               </div>
             </div>
@@ -342,15 +339,15 @@ export default function AdminPage() {
         {/* Wardrobe Tab */}
         {activeTab === "wardrobe" && (
           <div className="space-y-4">
-            <h3 className="text-base font-serif font-bold text-white">
+            <h3 className="font-prata text-base text-[#1A1A1A] font-normal">
               All Indexed Vectors ({items.length})
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {items.map((item) => (
-                <div key={item.id} className="p-2 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col">
-                  <img src={item.image_url} alt={item.label} className="w-full h-32 rounded-xl object-cover mb-2" />
-                  <span className="text-xs font-semibold text-white truncate">{item.label}</span>
-                  <span className="text-[10px] text-gray-500 font-mono">#{String(item.id).slice(0, 8)}</span>
+                <div key={item.id} className="p-2.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm flex flex-col">
+                  <img src={item.image_url} alt={item.label} className="w-full h-32 rounded-[6px] object-cover mb-2" />
+                  <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
+                  <span className="font-exo2 text-[10px] text-[#64646E]">#{String(item.id).slice(0, 8)}</span>
                 </div>
               ))}
             </div>

@@ -13,9 +13,17 @@ def format_image_list(image_id_list: list[str], session_id: str) -> dict[str, st
     return {image_id: deps.session_manager.get_image_source(session_id, image_id) for image_id in image_id_list}
 
 
-def process_images(image_url: str):
-    image = multimodal.Image.from_url(image_url)
-    return image
+def process_images(image_path: str):
+    try:
+        if image_path.startswith("data:image"):
+            encoded = image_path.split(",", 1)[1] if "," in image_path else image_path
+            return multimodal.Image.from_raw_base64(encoded)
+        elif image_path.startswith("http://") or image_path.startswith("https://"):
+            return multimodal.Image.from_url(image_path)
+        else:
+            return multimodal.Image.from_path(image_path)
+    except Exception:
+        return multimodal.Image.autodetect_safely(image_path)
 
 
 @traceable(
@@ -34,8 +42,14 @@ def descriptor_agent(image_list: dict[str, str]):
     prompt = [template.render()]
 
     for image_id, image_info in image_list.items():
-        prompt.append(image_id)
-        prompt.append(process_images(image_info.path))
+        if not image_info or not hasattr(image_info, "path"):
+            continue
+        try:
+            processed = process_images(image_info.path)
+            prompt.append(image_id)
+            prompt.append(processed)
+        except Exception as e:
+            print(f"Skipping unprocessable image {image_id}: {e}")
 
     mode = instructor.Mode.MD_JSON if "gemini" in settings.llm_model else instructor.Mode.TOOLS
     client = instructor.from_litellm(completion, mode=mode)

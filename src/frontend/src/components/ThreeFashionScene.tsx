@@ -36,30 +36,26 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
     mount.appendChild(renderer.domElement);
 
     // 2. Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
     scene.add(ambientLight);
 
-    const goldLight = new THREE.PointLight(0xd4af37, 2.8, 50);
-    goldLight.position.set(5, 5, 5);
-    scene.add(goldLight);
+    const tealLight = new THREE.PointLight(0x527475, 2.5, 50);
+    tealLight.position.set(5, 5, 5);
+    scene.add(tealLight);
 
-    const violetLight = new THREE.PointLight(0xa855f7, 2.2, 50);
-    violetLight.position.set(-5, -3, 3);
-    scene.add(violetLight);
+    const softFillLight = new THREE.PointLight(0xe4e0d5, 1.8, 50);
+    softFillLight.position.set(-5, -3, 3);
+    scene.add(softFillLight);
 
-    const cyanLight = new THREE.PointLight(0x06b6d4, 1.8, 50);
-    cyanLight.position.set(0, 4, -4);
-    scene.add(cyanLight);
-
-    // 3. Central Couture Gem / Polyhedral Mesh
+    // 3. Central Mesh
     const group = new THREE.Group();
     scene.add(group);
 
     // Faceted Gem Geometry
     const gemGeo = new THREE.IcosahedronGeometry(1.5, 0);
     const gemMat = new THREE.MeshPhysicalMaterial({
-      color: 0x111319,
-      emissive: 0x241804,
+      color: 0x1A1A1A,
+      emissive: 0x0f1414,
       roughness: 0.15,
       metalness: 0.85,
       clearcoat: 1.0,
@@ -73,18 +69,18 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
     // Wireframe Overlay
     const wireGeo = new THREE.IcosahedronGeometry(1.52, 0);
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xd4af37,
+      color: 0x527475,
       wireframe: true,
       transparent: true,
-      opacity: 0.65,
+      opacity: 0.75,
     });
     const wireMesh = new THREE.Mesh(wireGeo, wireMat);
     group.add(wireMesh);
 
-    // 4. Orbiting Atelier Rings
+    // 4. Orbiting Rings
     const ringMat1 = new THREE.MeshStandardMaterial({
-      color: 0xd4af37,
-      metalness: 0.9,
+      color: 0x527475,
+      metalness: 0.8,
       roughness: 0.2,
       wireframe: true,
     });
@@ -94,8 +90,8 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
     group.add(ring1);
 
     const ringMat2 = new THREE.MeshStandardMaterial({
-      color: 0xc084fc,
-      metalness: 0.8,
+      color: 0xe4e0d5,
+      metalness: 0.7,
       roughness: 0.3,
       wireframe: true,
       transparent: true,
@@ -106,14 +102,14 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
     ring2.rotation.y = Math.PI / 4;
     group.add(ring2);
 
-    // 5. 3D Particle Constellation / Sparkling Stardust
-    const particleCount = 220;
+    // 5. Constellation Particles
+    const particleCount = 200;
     const posArray = new Float32Array(particleCount * 3);
     const colorArray = new Float32Array(particleCount * 3);
 
-    const goldColor = new THREE.Color(0xd4af37);
-    const violetColor = new THREE.Color(0xc084fc);
-    const cyanColor = new THREE.Color(0x38bdf8);
+    const tealColor = new THREE.Color(0x527475);
+    const sandColor = new THREE.Color(0xe4e0d5);
+    const darkColor = new THREE.Color(0x44464a);
 
     for (let i = 0; i < particleCount * 3; i += 3) {
       posArray[i] = (Math.random() - 0.5) * 12;
@@ -121,7 +117,7 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
       posArray[i + 2] = (Math.random() - 0.5) * 10;
 
       const rand = Math.random();
-      const chosenColor = rand > 0.6 ? goldColor : rand > 0.3 ? violetColor : cyanColor;
+      const chosenColor = rand > 0.6 ? tealColor : rand > 0.3 ? sandColor : darkColor;
       colorArray[i] = chosenColor.r;
       colorArray[i + 1] = chosenColor.g;
       colorArray[i + 2] = chosenColor.b;
@@ -135,8 +131,7 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
       size: 0.05,
       vertexColors: true,
       transparent: true,
-      opacity: 0.85,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.7,
     });
     const particleSystem = new THREE.Points(particleGeo, particleMat);
     scene.add(particleSystem);
@@ -181,24 +176,19 @@ export const ThreeFashionScene: React.FC<ThreeFashionSceneProps> = ({
       animId = requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
 
-      // Smooth idle rotation + mouse drift
-      group.rotation.y += 0.006;
-      group.rotation.x += 0.003;
+      group.rotation.y += 0.005;
+      group.rotation.x += 0.002;
 
       group.rotation.y += (targetRotationY - group.rotation.y) * 0.03;
       group.rotation.x += (targetRotationX - group.rotation.x) * 0.03;
 
-      // Orbiting rings
-      ring1.rotation.z = elapsedTime * 0.3;
-      ring2.rotation.x = elapsedTime * 0.25;
+      ring1.rotation.z = elapsedTime * 0.25;
+      ring2.rotation.x = elapsedTime * 0.2;
 
-      // Pulse gem wireframe
-      const pulse = 1 + Math.sin(elapsedTime * 2) * 0.03;
+      const pulse = 1 + Math.sin(elapsedTime * 2) * 0.02;
       wireMesh.scale.set(pulse, pulse, pulse);
 
-      // Particle system gentle rotation
-      particleSystem.rotation.y = elapsedTime * 0.03;
-      particleSystem.rotation.x = Math.sin(elapsedTime * 0.1) * 0.05;
+      particleSystem.rotation.y = elapsedTime * 0.02;
 
       renderer.render(scene, camera);
     };

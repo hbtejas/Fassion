@@ -9,10 +9,10 @@ import { getWardrobe } from "@/lib/api";
 import { WardrobeItem } from "@/types";
 
 const QUICK_PROMPTS = [
-  { icon: "👗", label: "Style today's look", prompt: "Recommend an outfit for today from my wardrobe pieces", color: "from-amber-500/20 to-yellow-500/5 border-amber-500/30" },
-  { icon: "🍸", label: "Evening Gala", prompt: "Create a formal evening outfit using my closet and flattering accessories", color: "from-purple-500/20 to-indigo-500/5 border-purple-500/30" },
-  { icon: "💼", label: "Boardroom Chic", prompt: "Design a professional corporate outfit with my tops and blazers", color: "from-cyan-500/20 to-blue-500/5 border-cyan-500/30" },
-  { icon: "✨", label: "Complexion Match", prompt: "Analyze what items in my closet best flatter my skin tone and undertone", color: "from-emerald-500/20 to-teal-500/5 border-emerald-500/30" },
+  { icon: "👗", label: "Today's Ensemble", prompt: "Recommend an outfit for today from my wardrobe pieces" },
+  { icon: "🍸", label: "Evening Gala", prompt: "Create a formal evening outfit using my closet and flattering accessories" },
+  { icon: "💼", label: "Boardroom Chic", prompt: "Design a professional corporate outfit with my tops and blazers" },
+  { icon: "✦", label: "Complexion Match", prompt: "Analyze what items in my closet best flatter my skin tone and undertone" },
 ];
 
 export default function DashboardPage() {
@@ -37,31 +37,31 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-[#f1f3f7] selection:bg-[#d4af37]/30 selection:text-[#fcebc2]">
+    <div className="min-h-screen bg-[#EEF0ED] text-[#1A1A1A] font-onest selection:bg-[#E4E0D5] selection:text-[#1A1A1A]">
       {/* Universal Navbar */}
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Welcome & User Profile Banner */}
-        <div className="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-r from-[#161a26]/90 via-[#10131d]/95 to-[#090b12]/95 border border-[#d4af37]/35 shadow-2xl backdrop-blur-xl overflow-hidden">
+        <div className="relative rounded-[16px] p-6 sm:p-8 bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] overflow-hidden">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 relative z-10">
             <div className="flex items-center gap-4">
               <img
                 src={user?.avatar || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80"}
                 alt="Avatar"
-                className="w-16 h-16 rounded-2xl object-cover border-2 border-[#d4af37]/50 shadow-lg shadow-[#d4af37]/15"
+                className="w-16 h-16 rounded-[6px] object-cover border border-[#DADADE] shadow-sm"
               />
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-2xl sm:text-3xl font-serif font-bold text-white">
+                  <h1 className="font-prata text-2xl sm:text-3xl font-normal text-[#1A1A1A]">
                     {user?.name || "Camille Laurent"}
                   </h1>
-                  <span className="text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full bg-[#d4af37]/20 text-[#d4af37] border border-[#d4af37]/40 font-semibold">
+                  <span className="font-exo2 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-[5px] bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]">
                     {user?.tier || "VIP Stylist Client"}
                   </span>
                 </div>
-                <p className="text-xs text-gray-400 mt-1">
-                  Client ID: <code className="text-gray-300 font-mono">{user?.id || "usr_vip_001"}</code> · Email: {user?.email || "vip@luminacouture.ai"}
+                <p className="font-onest text-xs text-[#64646E] mt-1">
+                  Client ID: <code className="font-exo2 text-[#1A1A1A]">{user?.id || "usr_vip_001"}</code> · Email: {user?.email || "vip@luminacouture.ai"}
                 </p>
               </div>
             </div>
@@ -69,19 +69,18 @@ export default function DashboardPage() {
             <div className="flex items-center gap-3">
               <Link
                 href="/app"
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-xs shadow-lg hover:brightness-110 transition-all flex items-center gap-1.5 cursor-pointer"
+                className="btn-fashn-primary px-5 py-2.5 rounded-[6px] text-xs"
               >
-                <span>✨</span>
-                <span>Open 3D Stylist</span>
+                <span>✦</span>
+                <span>Open Stylist Studio</span>
               </Link>
 
               {isAdmin && (
                 <Link
                   href="/admin"
-                  className="px-4 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-200 border border-purple-500/40 font-semibold text-xs transition-all flex items-center gap-1.5"
+                  className="btn-fashn-secondary px-4 py-2.5 rounded-[6px] text-xs"
                 >
-                  <span>⚡</span>
-                  <span>Admin Panel</span>
+                  <span>Admin Hub</span>
                 </Link>
               )}
             </div>
@@ -89,15 +88,15 @@ export default function DashboardPage() {
         </div>
 
         {/* Navigation Tabs */}
-        <div className="flex gap-2 p-1 rounded-2xl bg-white/[0.03] border border-white/10 max-w-md">
+        <div className="flex gap-1.5 p-1 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] max-w-md">
           {(["overview", "wardrobe", "tips"] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveSection(tab)}
-              className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold capitalize transition-all ${
+              className={`flex-1 py-1.5 px-3 rounded-[5px] font-onest text-xs font-medium capitalize transition-all cursor-pointer ${
                 activeSection === tab
-                  ? "bg-[#d4af37] text-black shadow-md font-bold"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
+                  ? "bg-[#1A1A1A] text-[#FFFFFF] shadow-sm"
+                  : "text-[#64646E] hover:text-[#1A1A1A] hover:bg-[#F0F1EF]"
               }`}
             >
               {tab === "overview" ? "Closet Overview" : tab === "wardrobe" ? `Pieces (${wardrobeItems.length})` : "Styling Intelligence"}
@@ -105,37 +104,37 @@ export default function DashboardPage() {
           ))}
         </div>
 
-        {/* 3D Tilt Stats Grid */}
+        {/* Stats Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <Card3DTilt maxTilt={8}>
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-amber-500/10 to-transparent border border-amber-500/30">
-              <span className="text-2xl mb-2 block">🧥</span>
-              <div className="text-2xl font-bold text-white">{wardrobeItems.length}</div>
-              <p className="text-xs text-gray-400 mt-0.5">Indexed Wardrobe Items</p>
+          <Card3DTilt maxTilt={6}>
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+              <span className="text-xl mb-1.5 block text-[#527475]">🧥</span>
+              <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">{wardrobeItems.length}</div>
+              <p className="font-onest text-xs text-[#64646E] mt-0.5">Indexed Wardrobe Items</p>
             </div>
           </Card3DTilt>
 
-          <Card3DTilt maxTilt={8}>
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-purple-500/10 to-transparent border border-purple-500/30">
-              <span className="text-2xl mb-2 block">📂</span>
-              <div className="text-2xl font-bold text-white">{Object.keys(byLabel).length}</div>
-              <p className="text-xs text-gray-400 mt-0.5">Fashion Categories</p>
+          <Card3DTilt maxTilt={6}>
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+              <span className="text-xl mb-1.5 block text-[#527475]">📂</span>
+              <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">{Object.keys(byLabel).length}</div>
+              <p className="font-onest text-xs text-[#64646E] mt-0.5">Fashion Categories</p>
             </div>
           </Card3DTilt>
 
-          <Card3DTilt maxTilt={8}>
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/30">
-              <span className="text-2xl mb-2 block">⚡</span>
-              <div className="text-2xl font-bold text-white">512-dim</div>
-              <p className="text-xs text-gray-400 mt-0.5">CLIP Vector Embeddings</p>
+          <Card3DTilt maxTilt={6}>
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+              <span className="text-xl mb-1.5 block text-[#527475]">⚡</span>
+              <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">512-dim</div>
+              <p className="font-onest text-xs text-[#64646E] mt-0.5">CLIP Vector Embeddings</p>
             </div>
           </Card3DTilt>
 
-          <Card3DTilt maxTilt={8}>
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-transparent border border-emerald-500/30">
-              <span className="text-2xl mb-2 block">🟢</span>
-              <div className="text-2xl font-bold text-white">Online</div>
-              <p className="text-xs text-gray-400 mt-0.5">Qdrant Vector Engine</p>
+          <Card3DTilt maxTilt={6}>
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+              <span className="text-xl mb-1.5 block text-[#527475]">✦</span>
+              <div className="font-exo2 text-2xl font-semibold text-[#1A1A1A]">Online</div>
+              <p className="font-onest text-xs text-[#64646E] mt-0.5">Qdrant Vector Engine</p>
             </div>
           </Card3DTilt>
         </div>
@@ -144,19 +143,19 @@ export default function DashboardPage() {
         {activeSection === "overview" && (
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-serif font-bold text-white mb-3">
+              <h3 className="font-prata text-lg text-[#1A1A1A] font-normal mb-3">
                 Quick Consult Prompts
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {QUICK_PROMPTS.map((p, idx) => (
-                  <Card3DTilt key={idx} maxTilt={10}>
+                  <Card3DTilt key={idx} maxTilt={6}>
                     <Link
                       href="/app"
-                      className={`block p-4 rounded-2xl border bg-gradient-to-br ${p.color} transition-all hover:scale-[1.01]`}
+                      className="block p-4 rounded-[16px] border border-[#DADADE] bg-[#FFFFFF] shadow-sm hover:border-[#527475] hover:shadow-[0px_12px_40px_-24px_rgba(26,26,26,0.18)] transition-all"
                     >
-                      <span className="text-2xl mb-1.5 block">{p.icon}</span>
-                      <h4 className="text-sm font-bold text-white">{p.label}</h4>
-                      <p className="text-xs text-gray-300 mt-1 leading-relaxed">
+                      <span className="text-xl mb-1 block text-[#527475]">{p.icon}</span>
+                      <h4 className="font-onest text-sm font-medium text-[#1A1A1A]">{p.label}</h4>
+                      <p className="font-onest text-xs text-[#64646E] mt-1 leading-relaxed">
                         {p.prompt}
                       </p>
                     </Link>
@@ -166,21 +165,21 @@ export default function DashboardPage() {
             </div>
 
             {/* Category Breakdown */}
-            <div className="p-6 rounded-3xl bg-white/[0.02] border border-white/10">
-              <h3 className="text-base font-serif font-bold text-white mb-4">
+            <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm">
+              <h3 className="font-prata text-base text-[#1A1A1A] font-normal mb-4">
                 Wardrobe Categories Distribution
               </h3>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                 {Object.entries(byLabel).map(([category, items]) => (
                   <div
                     key={category}
-                    className="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between"
+                    className="p-3.5 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] flex items-center justify-between"
                   >
                     <div>
-                      <div className="text-xs font-semibold text-white">{category}</div>
-                      <div className="text-[10px] text-gray-400">Indexed for Cosine Search</div>
+                      <div className="font-onest text-xs font-medium text-[#1A1A1A]">{category}</div>
+                      <div className="font-exo2 text-[10px] text-[#64646E]">Indexed for Cosine Search</div>
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-[#d4af37]/20 text-[#d4af37]">
+                    <span className="px-2 py-0.5 rounded-[5px] font-exo2 text-xs font-semibold bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]">
                       {items.length}
                     </span>
                   </div>
@@ -194,40 +193,40 @@ export default function DashboardPage() {
         {activeSection === "wardrobe" && (
           <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-serif font-bold text-white">
+              <h3 className="font-prata text-lg text-[#1A1A1A] font-normal">
                 Indexed Closet Pieces
               </h3>
               <Link
                 href="/app"
-                className="text-xs text-[#d4af37] hover:underline"
+                className="font-onest text-xs text-[#527475] hover:text-[#1A1A1A] font-medium"
               >
                 + Style a piece in Studio →
               </Link>
             </div>
 
             {loading ? (
-              <div className="flex items-center justify-center h-48 text-gray-400">
-                <div className="w-8 h-8 rounded-full border-2 border-[#d4af37] border-t-transparent animate-spin" />
+              <div className="flex items-center justify-center h-48 text-[#64646E]">
+                <div className="w-6 h-6 rounded-full border-2 border-[#1A1A1A] border-t-transparent animate-spin" />
               </div>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
                 {wardrobeItems.map((item) => (
                   <div
                     key={item.id}
-                    className="p-2 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-[#d4af37]/50 transition-all flex flex-col group"
+                    className="p-2.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] hover:border-[#527475] shadow-sm transition-all flex flex-col group"
                   >
-                    <div className="w-full h-32 rounded-xl bg-black/50 overflow-hidden mb-2">
+                    <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
                       <img
                         src={item.image_url}
                         alt={item.label}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                     </div>
-                    <span className="text-xs font-semibold text-white truncate">{item.label}</span>
-                    <span className="text-[10px] text-gray-500 font-mono">#{String(item.id).slice(0, 8)}</span>
+                    <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
+                    <span className="font-exo2 text-[10px] text-[#64646E]">#{String(item.id).slice(0, 8)}</span>
                     <Link
                       href="/app"
-                      className="mt-2 py-1 rounded-lg bg-white/10 hover:bg-[#d4af37] hover:text-black text-[10px] font-semibold text-center text-gray-200 transition-colors"
+                      className="mt-2 py-1 rounded-[6px] bg-[#F0F1EF] hover:bg-[#1A1A1A] hover:text-[#FFFFFF] text-[10px] font-onest font-medium text-center text-[#1A1A1A] border border-[#DADADE] hover:border-[#1A1A1A] transition-colors"
                     >
                       Style with AI
                     </Link>
@@ -241,17 +240,17 @@ export default function DashboardPage() {
         {/* Styling Tips Tab */}
         {activeSection === "tips" && (
           <div className="space-y-4 max-w-3xl">
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <h4 className="text-sm font-bold text-[#d4af37] mb-1">Skin Tone & Silhouette Correlation</h4>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Warm undertones glow in terracotta, olive, and champagnes. Cool undertones resonate with emerald, sapphire, and charcoal. Our multi-agent tool calculates your precise swatch spectrum upon portrait upload.
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm">
+              <h4 className="font-prata text-sm text-[#1A1A1A] mb-1 font-normal">Complexion & Undertone Correlation</h4>
+              <p className="font-onest text-xs text-[#44464A] leading-relaxed">
+                Warm undertones resonate in terracotta, olive, and champagnes. Cool undertones resonate with emerald, sapphire, and charcoal. Our multi-agent vision framework calculates your precise swatch spectrum upon portrait upload.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <h4 className="text-sm font-bold text-cyan-400 mb-1">Vector Smart Search</h4>
-              <p className="text-xs text-gray-300 leading-relaxed">
-                Your wardrobe is stored in Qdrant as 512-dimensional multimodal CLIP vectors. You can query with natural concepts like &ldquo;chic autumn brunch jacket&rdquo; and our agent finds visually compatible matches instantly.
+            <div className="p-5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm">
+              <h4 className="font-prata text-sm text-[#1A1A1A] mb-1 font-normal">Vector Smart Search</h4>
+              <p className="font-onest text-xs text-[#44464A] leading-relaxed">
+                Your wardrobe is stored in Qdrant as 512-dimensional multimodal CLIP vectors. You can query with natural phrases like &ldquo;chic autumn brunch jacket&rdquo; and our agent finds visually compatible matches instantly.
               </p>
             </div>
           </div>

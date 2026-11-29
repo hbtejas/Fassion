@@ -3,8 +3,8 @@ import { AuthProvider } from "@/context/AuthContext";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LUMINA COUTURE · 3D Generative AI Fashion Atelier & Wardrobe Intelligence",
-  description: "Next-generation 3D generative fashion atelier, interactive silhouette styling, skin-tone harmony vectors, and real-time e-commerce discovery.",
+  title: "Fashion Pro · Generative AI Fashion Studio & Silhouette Intelligence",
+  description: "Next-generation generative AI fashion studio, precision silhouette styling, complexion harmony vectors, and real-time wardrobe intelligence.",
 };
 
 export default function RootLayout({
@@ -13,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#07090e] text-[#f1f3f7] antialiased selection:bg-[#d4af37]/30 selection:text-[#fcebc2]">
+    <html lang="en">
+      <body className="min-h-screen bg-[#EEF0ED] text-[#1A1A1A] font-onest antialiased selection:bg-[#E4E0D5] selection:text-[#1A1A1A]">
         <AuthProvider>
           {children}
         </AuthProvider>

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useAuth, DEMO_CREDENTIALS, UserRole } from "@/context/AuthContext";
 import ThreeFashionScene from "@/components/ThreeFashionScene";
 import Card3DTilt from "@/components/Card3DTilt";
+import Logo from "@/components/Logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -54,33 +55,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-white flex flex-col justify-between relative overflow-hidden selection:bg-[#d4af37]/30 selection:text-[#fcebc2]">
-      {/* Background 3D Orb & Ambient Glows */}
-      <div className="absolute top-0 -left-40 w-96 h-96 bg-gradient-to-br from-[#d4af37]/20 to-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 -right-40 w-96 h-96 bg-gradient-to-tl from-cyan-500/20 to-indigo-600/15 rounded-full blur-[140px] pointer-events-none" />
-
+    <div className="min-h-screen bg-[#EEF0ED] text-[#1A1A1A] font-onest flex flex-col justify-between relative overflow-hidden selection:bg-[#E4E0D5] selection:text-[#1A1A1A]">
       {/* Top Header */}
-      <header className="relative z-10 flex items-center justify-between px-6 sm:px-12 py-6 border-b border-white/5 backdrop-blur-md">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#d4af37] via-[#f5d77f] to-[#b8860b] flex items-center justify-center text-black font-bold text-lg shadow-lg shadow-[#d4af37]/25 group-hover:scale-105 transition-transform">
-            ✦
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="font-serif text-lg tracking-[0.25em] font-bold text-white group-hover:text-[#fcebc2] transition-colors">
-                LUMINA COUTURE
-              </span>
-              <span className="text-[9px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30">
-                3D ATELIER
-              </span>
-            </div>
-            <p className="text-[10px] text-gray-400 tracking-wider">Generative Haute-Couture AI</p>
-          </div>
-        </Link>
+      <header className="relative z-10 flex items-center justify-between px-6 sm:px-12 py-5 border-b border-[#DADADE] bg-[#EEF0ED]/90 backdrop-blur-md">
+        <Logo size="md" />
 
         <Link
           href="/"
-          className="text-xs text-gray-400 hover:text-white flex items-center gap-1.5 transition-colors px-3 py-1.5 rounded-lg hover:bg-white/5"
+          className="font-onest text-xs text-[#64646E] hover:text-[#1A1A1A] flex items-center gap-1.5 transition-colors px-3 py-1.5 rounded-[6px] hover:bg-[#F0F1EF] border border-transparent hover:border-[#DADADE]"
         >
           <span>←</span> Back to Showcase
         </Link>
@@ -91,77 +73,77 @@ export default function LoginPage() {
         <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: 3D Interactive Visualizer Showcase */}
           <div className="lg:col-span-6 hidden lg:flex flex-col items-center justify-center p-6 text-center">
-            <div className="w-full max-w-md h-[400px] relative">
+            <div className="w-full max-w-md h-[360px] relative rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] p-4">
               <ThreeFashionScene className="w-full h-full" />
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-black/60 border border-white/10 backdrop-blur-md text-[11px] text-gray-300 flex items-center gap-2 shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-[5px] bg-[#FFFFFF] border border-[#DADADE] font-exo2 text-[10px] text-[#527475] flex items-center gap-2 shadow-sm">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />
                 <span>Interactive 3D Runway Gem · Drag to Rotate</span>
               </div>
             </div>
 
             <div className="mt-4 max-w-sm">
-              <h3 className="font-serif text-2xl font-bold text-white">
-                Next-Gen Generative Fashion
+              <h3 className="font-prata text-2xl font-normal text-[#1A1A1A]">
+                Fashion Pro AI Studio
               </h3>
-              <p className="text-xs text-gray-400 mt-2 leading-relaxed">
-                Log in to experience bespoke wardrobe intelligence, realtime virtual try-on, skin-tone harmony vectors, and automated catalog discovery.
+              <p className="font-onest text-xs text-[#64646E] mt-2 leading-[20px]">
+                Sign in to access vector smart closet retrieval, complexion undertone vectors, silhouette analysis, and multi-agent recommendations.
               </p>
             </div>
           </div>
 
-          {/* Right Column: 3D Tilt Login Card */}
+          {/* Right Column: Login Card */}
           <div className="lg:col-span-6 w-full max-w-md mx-auto">
-            <Card3DTilt maxTilt={8}>
-              <div className="rounded-3xl p-7 sm:p-8 bg-gradient-to-b from-[#141824]/90 via-[#0e111a]/95 to-[#090b12]/95 border border-[#d4af37]/30 shadow-2xl backdrop-blur-2xl">
+            <Card3DTilt maxTilt={6}>
+              <div className="rounded-[16px] p-7 sm:p-8 bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_18px_32px_-20px_rgba(55,55,60,0.28)]">
                 {/* Header inside card */}
                 <div className="mb-6">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#d4af37] font-semibold">
-                    Client & Executive Access
+                  <span className="font-exo2 text-[10px] uppercase tracking-wider text-[#527475] font-semibold">
+                    Atelier Access
                   </span>
-                  <h2 className="text-2xl font-serif font-bold text-white mt-1">
-                    Sign in to Lumina
+                  <h2 className="font-prata text-2xl font-normal text-[#1A1A1A] mt-1">
+                    Sign in to Fashion Pro
                   </h2>
-                  <p className="text-xs text-gray-400 mt-1">
-                    Select a pre-configured role or enter your credentials.
+                  <p className="font-onest text-xs text-[#64646E] mt-1">
+                    Select a demo credential or enter your credentials.
                   </p>
                 </div>
 
                 {/* Role Switcher Tabs */}
-                <div className="grid grid-cols-2 p-1 rounded-2xl bg-black/40 border border-white/10 mb-6">
+                <div className="grid grid-cols-2 p-1 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] mb-5">
                   <button
                     type="button"
                     onClick={() => handleTabChange("user")}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
+                    className={`py-1.5 px-3 rounded-[5px] font-onest text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       activeTab === "user"
-                        ? "bg-gradient-to-r from-[#d4af37] to-[#c5a059] text-black shadow-md"
-                        : "text-gray-400 hover:text-white"
+                        ? "bg-[#1A1A1A] text-[#FFFFFF] shadow-sm"
+                        : "text-[#64646E] hover:text-[#1A1A1A]"
                     }`}
                   >
-                    <span>✨</span>
+                    <span>✦</span>
                     <span>VIP Stylist</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => handleTabChange("admin")}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all flex items-center justify-center gap-2 ${
+                    className={`py-1.5 px-3 rounded-[5px] font-onest text-xs font-medium transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       activeTab === "admin"
-                        ? "bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md"
-                        : "text-gray-400 hover:text-white"
+                        ? "bg-[#1A1A1A] text-[#FFFFFF] shadow-sm"
+                        : "text-[#64646E] hover:text-[#1A1A1A]"
                     }`}
                   >
                     <span>⚡</span>
-                    <span>Admin Director</span>
+                    <span>Admin Hub</span>
                   </button>
                 </div>
 
                 {/* Demo Credentials Quick Fill Badges */}
-                <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 mb-6">
+                <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] mb-5">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold text-gray-300 flex items-center gap-1.5">
-                      <span>🔑</span> Demo Credentials Available
+                    <span className="font-onest text-xs font-medium text-[#1A1A1A] flex items-center gap-1.5">
+                      <span>🔑</span> 1-Click Demo Accounts
                     </span>
-                    <span className="text-[9px] uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                      Ready to Use
+                    <span className="font-exo2 text-[9px] uppercase tracking-wider text-[#527475] bg-[#FFFFFF] px-2 py-0.5 rounded-[5px] border border-[#DADADE]">
+                      Ready
                     </span>
                   </div>
 
@@ -169,35 +151,35 @@ export default function LoginPage() {
                     {/* VIP Client Pill */}
                     <div
                       onClick={() => handleQuickFill("user")}
-                      className={`p-2 rounded-xl border text-left cursor-pointer transition-all hover:scale-[1.02] ${
+                      className={`p-2 rounded-[6px] border text-left cursor-pointer transition-all ${
                         activeTab === "user"
-                          ? "bg-[#d4af37]/15 border-[#d4af37]/60 shadow-sm"
-                          : "bg-black/30 border-white/5 hover:border-white/20"
+                          ? "bg-[#FFFFFF] border-[#1A1A1A] shadow-sm"
+                          : "bg-[#FFFFFF] border-[#DADADE] hover:border-[#527475]"
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[11px] font-bold text-white mb-0.5">
+                      <div className="flex items-center justify-between font-onest text-xs font-medium text-[#1A1A1A] mb-0.5">
                         <span>VIP Client</span>
-                        <span className="text-[9px] text-[#d4af37]">1-Click Fill</span>
+                        <span className="font-exo2 text-[9px] text-[#527475]">Auto-fill</span>
                       </div>
-                      <div className="text-[10px] text-gray-400 font-mono truncate">vip@luminacouture.ai</div>
-                      <div className="text-[10px] text-gray-500 font-mono">pass: user123</div>
+                      <div className="font-exo2 text-[10px] text-[#64646E] truncate">vip@luminacouture.ai</div>
+                      <div className="font-exo2 text-[10px] text-[#64646E]">pass: user123</div>
                     </div>
 
                     {/* Admin Pill */}
                     <div
                       onClick={() => handleQuickFill("admin")}
-                      className={`p-2 rounded-xl border text-left cursor-pointer transition-all hover:scale-[1.02] ${
+                      className={`p-2 rounded-[6px] border text-left cursor-pointer transition-all ${
                         activeTab === "admin"
-                          ? "bg-purple-600/20 border-purple-500/60 shadow-sm"
-                          : "bg-black/30 border-white/5 hover:border-white/20"
+                          ? "bg-[#FFFFFF] border-[#1A1A1A] shadow-sm"
+                          : "bg-[#FFFFFF] border-[#DADADE] hover:border-[#527475]"
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[11px] font-bold text-white mb-0.5">
-                        <span>Admin Director</span>
-                        <span className="text-[9px] text-purple-300">1-Click Fill</span>
+                      <div className="flex items-center justify-between font-onest text-xs font-medium text-[#1A1A1A] mb-0.5">
+                        <span>Admin Hub</span>
+                        <span className="font-exo2 text-[9px] text-[#527475]">Auto-fill</span>
                       </div>
-                      <div className="text-[10px] text-gray-400 font-mono truncate">admin@luminacouture.ai</div>
-                      <div className="text-[10px] text-gray-500 font-mono">pass: admin123</div>
+                      <div className="font-exo2 text-[10px] text-[#64646E] truncate">admin@luminacouture.ai</div>
+                      <div className="font-exo2 text-[10px] text-[#64646E]">pass: admin123</div>
                     </div>
                   </div>
                 </div>
@@ -205,83 +187,79 @@ export default function LoginPage() {
                 {/* Form */}
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {error && (
-                    <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/25 text-red-300 text-xs flex items-center gap-2 animate-shake">
+                    <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] text-[#1A1A1A] text-xs flex items-center gap-2">
                       <span>⚠️</span>
                       <span>{error}</span>
                     </div>
                   )}
 
                   {/* Email Field */}
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-gray-300 block">
+                  <div className="space-y-1">
+                    <label className="font-exo2 text-[10px] font-semibold uppercase text-[#64646E] block">
                       Email Address
                     </label>
-                    <div className="relative">
-                      <input
-                        type="email"
-                        required
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@domain.com"
-                        className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all"
-                      />
-                    </div>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@domain.com"
+                      className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] text-[#1A1A1A] placeholder-[#64646E] font-onest text-sm focus:outline-none focus:border-[#527475] transition-all"
+                    />
                   </div>
 
                   {/* Password Field */}
-                  <div className="space-y-1.5">
+                  <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-medium text-gray-300 block">
+                      <label className="font-exo2 text-[10px] font-semibold uppercase text-[#64646E] block">
                         Password
                       </label>
                       <button
                         type="button"
                         onClick={() => setShowPassword((prev) => !prev)}
-                        className="text-[11px] text-[#d4af37] hover:underline"
+                        className="font-onest text-[11px] text-[#527475] hover:underline cursor-pointer"
                       >
                         {showPassword ? "Hide" : "Show"}
                       </button>
                     </div>
-                    <div className="relative">
-                      <input
-                        type={showPassword ? "text" : "password"}
-                        required
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        placeholder="••••••••"
-                        className="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-[#d4af37] focus:ring-1 focus:ring-[#d4af37] transition-all font-mono"
-                      />
-                    </div>
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className="w-full px-3 py-2 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] text-[#1A1A1A] placeholder-[#64646E] font-exo2 text-sm focus:outline-none focus:border-[#527475] transition-all"
+                    />
                   </div>
 
                   {/* Remember Me */}
-                  <div className="flex items-center justify-between text-xs pt-1">
-                    <label className="flex items-center gap-2 text-gray-400 cursor-pointer">
+                  <div className="flex items-center justify-between text-xs pt-1 font-onest">
+                    <label className="flex items-center gap-2 text-[#64646E] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={rememberMe}
                         onChange={(e) => setRememberMe(e.target.checked)}
-                        className="w-3.5 h-3.5 rounded bg-black/40 border-white/20 text-[#d4af37] focus:ring-0 cursor-pointer"
+                        className="w-3.5 h-3.5 rounded-[4px] border-[#DADADE] text-[#1A1A1A] focus:ring-0 cursor-pointer"
                       />
                       <span>Keep me signed in</span>
                     </label>
-                    <span className="text-gray-500 text-[11px]">256-bit AES Vault</span>
+                    <span className="font-exo2 text-[10px] text-[#64646E]">256-bit Secure Vault</span>
                   </div>
 
                   {/* Submit Button */}
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full mt-2 py-3 rounded-xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-sm shadow-xl shadow-[#d4af37]/20 hover:brightness-110 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="btn-fashn-primary w-full mt-2 py-2.5 rounded-[6px] text-xs"
                   >
                     {loading ? (
                       <>
-                        <div className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
-                        <span>Verifying Atelier Access...</span>
+                        <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <span>Verifying Access...</span>
                       </>
                     ) : (
                       <>
-                        <span>Enter Lumina Couture</span>
+                        <span>Enter Fashion Pro</span>
                         <span>→</span>
                       </>
                     )}
@@ -289,11 +267,11 @@ export default function LoginPage() {
                 </form>
 
                 {/* Footer links */}
-                <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+                <div className="mt-6 pt-4 border-t border-[#DADADE] flex items-center justify-between text-xs font-onest text-[#64646E]">
                   <span>Guest Preview Available</span>
                   <Link
                     href="/app"
-                    className="text-[#d4af37] hover:underline font-medium"
+                    className="text-[#527475] hover:text-[#1A1A1A] font-medium"
                   >
                     Explore as Guest →
                   </Link>
@@ -305,8 +283,8 @@ export default function LoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 py-5 text-center text-xs text-gray-500 border-t border-white/5">
-        Lumina Couture © 2026 · Autonomous Multi-Agent Fashion Engine & Virtual Atelier
+      <footer className="relative z-10 py-5 text-center font-onest text-xs text-[#64646E] border-t border-[#DADADE] bg-[#F0F1EF]">
+        Fashion Pro © 2026 · Autonomous Multi-Agent Fashion Engine & Studio
       </footer>
     </div>
   );

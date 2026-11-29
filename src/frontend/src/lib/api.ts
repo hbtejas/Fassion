@@ -64,7 +64,7 @@ export async function sendChatMessage(
         model_image: modelPhoto || null,
     });
     return {
-        reply: res.answer,
+        reply: res.answer || "Here are your curated styling recommendations for this ensemble!",
         retrieved_images: res.images || [],
         analysis: res.analysis,
         products: res.products || [],

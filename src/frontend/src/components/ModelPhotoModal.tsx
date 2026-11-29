@@ -23,28 +23,28 @@ export default function ModelPhotoModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1A1A]/50 backdrop-blur-sm p-4"
       onClick={onClose}
     >
       <div
-        className="relative max-w-md w-full glass-panel rounded-2xl p-6 border border-[#d4af37]/30 shadow-2xl"
+        className="relative max-w-md w-full bg-[#FFFFFF] rounded-[16px] p-6 border border-[#DADADE] shadow-[0px_18px_32px_-20px_rgba(55,55,60,0.28)] font-onest"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#DADADE] mb-4">
           <div className="flex items-center gap-2">
-            <span className="text-xl">✨</span>
-            <h3 className="text-lg font-semibold text-white">Styling & Complexion Portrait</h3>
+            <span className="text-[#527475] text-base">✦</span>
+            <h3 className="font-prata text-lg text-[#1A1A1A] font-normal">Reference Portrait Profile</h3>
           </div>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white"
+            className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#F0F1EF] hover:bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE] transition-colors cursor-pointer"
           >
             ✕
           </button>
         </div>
 
-        <p className="text-sm text-gray-300 mb-5">
-          Upload a full-body or portrait photo of yourself. The AI stylist uses this to generate realistic virtual try-on previews with retrieved wardrobe items.
+        <p className="font-onest text-sm text-[#44464A] mb-5 leading-[20px]">
+          Upload a portrait or full-body photo. The Fashion Pro styling engine analyzes undertones, silhouette proportions, and draping for virtual try-on.
         </p>
 
         <input
@@ -60,14 +60,14 @@ export default function ModelPhotoModal({
 
         {previewUrl ? (
           <div className="space-y-4">
-            <div className="relative mx-auto w-48 h-64 rounded-xl overflow-hidden border-2 border-[#d4af37] shadow-lg">
+            <div className="relative mx-auto w-48 h-64 rounded-[6px] overflow-hidden border-2 border-[#527475] shadow-md">
               <img
                 src={previewUrl}
                 alt="Your model avatar"
                 className="w-full h-full object-cover"
               />
-              <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded text-[10px] font-semibold bg-black/60 text-[#d4af37] backdrop-blur-sm">
-                Active Model
+              <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-[5px] font-exo2 text-[10px] font-semibold bg-[#1A1A1A] text-[#FFFFFF]">
+                Active Profile
               </span>
             </div>
 
@@ -78,18 +78,17 @@ export default function ModelPhotoModal({
                   onClose();
                   if (onAnalyze) onAnalyze();
                 }}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#d4af37] to-[#c5a059] hover:from-[#e5c068] hover:to-[#d4af37] text-black font-semibold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 rounded-[6px] bg-[#1A1A1A] hover:bg-[#44464A] text-[#FFFFFF] font-onest font-medium text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <span>✨ Analyze Visage & Complexion</span>
+                <span>✦ Analyze Visage & Silhouette</span>
               </button>
             </div>
-
 
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="flex-1 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium transition-colors"
+                className="flex-1 py-2 rounded-[6px] bg-[#F0F1EF] hover:bg-[#E4E0D5] text-[#1A1A1A] text-xs font-onest font-medium border border-[#DADADE] transition-colors cursor-pointer"
               >
                 Change Photo
               </button>
@@ -98,7 +97,7 @@ export default function ModelPhotoModal({
                 onClick={() => {
                   onSetFile(null);
                 }}
-                className="py-2 px-4 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs font-medium transition-colors"
+                className="py-2 px-4 rounded-[6px] bg-[#F0F1EF] hover:bg-[#E4E0D5] text-[#64646E] hover:text-[#1A1A1A] text-xs font-onest font-medium border border-[#DADADE] transition-colors cursor-pointer"
               >
                 Remove
               </button>
@@ -107,13 +106,13 @@ export default function ModelPhotoModal({
         ) : (
           <div
             onClick={() => fileInputRef.current?.click()}
-            className="border-2 border-dashed border-white/20 hover:border-[#d4af37]/60 rounded-xl p-8 text-center cursor-pointer transition-colors bg-white/[0.02] hover:bg-white/[0.04]"
+            className="border-2 border-dashed border-[#DADADE] hover:border-[#527475] rounded-[6px] p-8 text-center cursor-pointer transition-colors bg-[#F0F1EF] hover:bg-[#E4E0D5]/50"
           >
-            <div className="mx-auto w-12 h-12 rounded-full bg-[#d4af37]/10 flex items-center justify-center text-2xl mb-3 text-[#d4af37]">
-              📸
+            <div className="mx-auto w-10 h-10 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] flex items-center justify-center text-lg mb-3 text-[#527475]">
+              📷
             </div>
-            <p className="text-sm font-medium text-white mb-1">Upload Your Picture</p>
-            <p className="text-xs text-gray-400">PNG, JPG, or WEBP up to 10MB</p>
+            <p className="font-onest text-sm font-medium text-[#1A1A1A] mb-1">Select Reference Image</p>
+            <p className="font-exo2 text-[10px] text-[#64646E]">PNG, JPG, or WEBP up to 10MB</p>
           </div>
         )}
 
@@ -121,7 +120,7 @@ export default function ModelPhotoModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-gold-gradient text-black font-semibold text-sm hover:brightness-110 transition-all shadow-md"
+            className="btn-fashn-primary px-5 py-2.5 rounded-[6px] text-xs"
           >
             Save & Close
           </button>

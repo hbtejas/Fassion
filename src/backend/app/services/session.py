@@ -36,8 +36,14 @@ class SessionManager:
             self._sessions[session_id].model_image_id = unique_id
         return unique_id
 
-    def get_image_source(self, session_id: str, image_id: str) -> ImageSource:
-        return self._sessions[session_id].image_source_store[image_id]
+    @property
+    def sessions(self) -> dict[str, Session]:
+        return self._sessions
+
+    def get_image_source(self, session_id: str, image_id: str) -> Optional[ImageSource]:
+        if session_id not in self._sessions:
+            return None
+        return self._sessions[session_id].image_source_store.get(image_id)
 
     def load_message_history(self, session_id: str) -> list[MessageHistory]:
         return self._sessions[session_id].message_history

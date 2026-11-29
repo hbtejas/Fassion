@@ -57,14 +57,44 @@ def agent_node(state: State) -> dict:
 
     mode = instructor.Mode.MD_JSON if "gemini" in settings.llm_model else instructor.Mode.TOOLS
     client = instructor.from_litellm(completion, mode=mode)
-    response, raw_response = client.chat.completions.create_with_completion(
-        model=settings.llm_model,
-        response_model=AgentResponse,
-        messages=[{
-            "role": "system",
-            "content": prompt
-        }, *conversations],
-    )
+    try:
+        response, raw_response = client.chat.completions.create_with_completion(
+            model=settings.llm_model,
+            response_model=AgentResponse,
+            max_retries=1,
+            messages=[{
+                "role": "system",
+                "content": prompt
+            }, *conversations],
+        )
+    except Exception as e:
+        print(f"Structured completion warning: {e}. Trying direct completion fallback.")
+        try:
+            res = completion(
+                model=settings.llm_model,
+                messages=[{"role": "system", "content": prompt}, *conversations],
+            )
+            content_text = res.choices[0].message.content or "Here are my styling recommendations for your occasion!"
+            response = AgentResponse(
+                answer=content_text,
+                final_answer=True,
+                tool_calls=[],
+                images=[],
+                analysis=None,
+                products=[]
+            )
+            raw_response = res
+        except Exception as fallback_err:
+            print(f"Direct completion fallback failed: {fallback_err}")
+            response = AgentResponse(
+                answer="I am your Lumina Couture AI Stylist. Tell me about the event, colors, or silhouettes you wish to explore and I will style you immediately!",
+                final_answer=True,
+                tool_calls=[],
+                images=[],
+                analysis=None,
+                products=[]
+            )
+            raw_response = None
 
     ai_message = format_ai_message(response)
     for image in (response.images or []):

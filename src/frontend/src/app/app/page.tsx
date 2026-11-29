@@ -15,17 +15,17 @@ import { sendChatMessage, getWardrobe, fileToBase64 } from "@/lib/api";
 const WELCOME_MESSAGE: Message = {
   id: "welcome-1",
   role: "assistant",
-  content: `### Welcome to Lumina Couture AI Atelier ✨
+  content: `### Welcome to Fashion Pro AI Studio ✦
 
-I am your **Haute-Couture AI Stylist & Silhouette Architect**, coordinating an autonomous multi-agent studio.
+I am your **Autonomous Fashion Pro Stylist & Silhouette Architect**, coordinating real-time vector wardrobe retrieval and multi-agent discovery.
 
 **What we can explore together:**
-* **Complexion & Silhouette Analysis**: Upload your portrait to calculate your exact undertone, skin radiance, body silhouette, and tailored fit guidelines.
-* **Smart Closet Curation**: Blend pieces from your indexed wardrobe with real-time vector search.
+* **Complexion & Silhouette Analysis**: Upload your reference photo to compute undertones, radiance, and flattering tailoring guidelines.
+* **Smart Closet Curation**: Match pieces from your indexed wardrobe with 512-dimension CLIP embeddings.
 * **Live Marketplace Discovery**: Fetch matching designer apparel from **Amazon, Flipkart, and Meesho**.
-* **Generative Virtual Try-On**: Visualize ensembles draping onto your uploaded model avatar.
+* **Generative Virtual Try-On**: Visualize curated ensembles draped onto your model profile.
 
-*Upload your portrait below or pick one of the quick prompts to begin!*`,
+*Upload your reference photo or select a quick prompt below to begin!*`,
   timestamp: "2026-10-18T18:00:00.000Z",
 };
 
@@ -151,7 +151,7 @@ export default function AppPage() {
   };
 
   const handleSelectWardrobeItem = (item: WardrobeItem) => {
-    handleSendMessage(`Please create a complete haute-couture outfit built around this ${item.label}.`);
+    handleSendMessage(`Please create a complete outfit built around this ${item.label}.`);
   };
 
   const handleClearHistory = () => {
@@ -162,19 +162,19 @@ export default function AppPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-[#07090e] text-[#f1f3f7] overflow-hidden">
+    <div className="flex flex-col h-screen bg-[#EEF0ED] text-[#1A1A1A] font-onest overflow-hidden">
       {/* Universal Navbar */}
       <Navbar />
 
       {/* Sub-header / Studio Toolbar */}
-      <header className="flex-shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 bg-[#090c13]/90 border-b border-white/5 backdrop-blur-md">
+      <header className="flex-shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 bg-[#F0F1EF] border-b border-[#DADADE]">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-semibold text-[#fcebc2]">Atelier Stylist Studio</span>
-          <span className="text-[10px] text-gray-400 hidden sm:inline" suppressHydrationWarning>
-            · Session: <code className="text-gray-300" suppressHydrationWarning>{sessionId?.slice(0, 10) || "Active"}</code>
+          <span className="font-prata text-sm text-[#1A1A1A] font-normal">Fashion Pro Studio</span>
+          <span className="font-exo2 text-[10px] text-[#64646E] hidden sm:inline" suppressHydrationWarning>
+            · Session: <code className="text-[#1A1A1A]" suppressHydrationWarning>{sessionId?.slice(0, 10) || "Active"}</code>
           </span>
           {user && (
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#d4af37]/15 text-[#d4af37] border border-[#d4af37]/30" suppressHydrationWarning>
+            <span className="font-exo2 text-[10px] font-semibold uppercase px-2 py-0.5 rounded-[5px] bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]" suppressHydrationWarning>
               {user.tier}
             </span>
           )}
@@ -185,26 +185,26 @@ export default function AppPage() {
           {/* Model Photo Button */}
           <button
             onClick={() => setIsPhotoModalOpen(true)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-onest font-medium border transition-all cursor-pointer ${
               modelPhotoPreview
-                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                : "bg-white/5 text-gray-300 border-white/10 hover:bg-white/10"
+                ? "bg-[#FFFFFF] text-[#527475] border-[#527475] shadow-sm"
+                : "bg-[#FFFFFF] text-[#44464A] border-[#DADADE] hover:bg-[#E4E0D5]"
             }`}
           >
-            <span>✨</span>
-            <span className="hidden sm:inline">My Portrait</span>
-            {modelPhotoPreview && <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />}
+            <span>📷</span>
+            <span className="hidden sm:inline">Reference Photo</span>
+            {modelPhotoPreview && <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />}
           </button>
 
           {/* Wardrobe Drawer Button */}
           <button
             onClick={() => setIsWardrobeOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-onest font-medium bg-[#FFFFFF] hover:bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE] transition-all cursor-pointer shadow-sm"
           >
             <span>🧥</span>
             <span className="hidden sm:inline">Smart Closet</span>
             {wardrobeCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-[#d4af37] text-black font-bold">
+              <span className="px-1.5 py-0.2 rounded-full font-exo2 text-[10px] bg-[#1A1A1A] text-[#FFFFFF] font-semibold">
                 {wardrobeCount}
               </span>
             )}
@@ -213,7 +213,7 @@ export default function AppPage() {
           {/* Agent Architecture */}
           <button
             onClick={() => setIsNetworkModalOpen(true)}
-            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-gray-300 border border-white/10 transition-all cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-onest font-medium bg-[#FFFFFF] hover:bg-[#E4E0D5] text-[#44464A] border border-[#DADADE] transition-all cursor-pointer shadow-sm"
           >
             <span>🕸️</span>
             <span>Agent Spokes</span>
@@ -223,7 +223,7 @@ export default function AppPage() {
           <button
             onClick={handleClearHistory}
             title="Reset conversation"
-            className="p-1.5 rounded-xl bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-300 transition-colors"
+            className="p-1.5 rounded-[6px] bg-[#FFFFFF] hover:bg-[#E4E0D5] text-[#64646E] hover:text-[#1A1A1A] border border-[#DADADE] transition-colors cursor-pointer"
           >
             🗑️
           </button>
@@ -239,13 +239,13 @@ export default function AppPage() {
             ))}
 
             {isLoading && (
-              <div className="flex items-center gap-3 p-4 rounded-2xl glass-panel max-w-sm animate-pulse border border-[#d4af37]/30">
-                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#d4af37] to-[#c5a059] flex items-center justify-center text-black font-bold text-xs">
+              <div className="flex items-center gap-3 p-4 rounded-[16px] bg-[#FFFFFF] max-w-sm border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] animate-pulse">
+                <div className="w-7 h-7 rounded-[6px] bg-[#1A1A1A] flex items-center justify-center text-white font-exo2 text-xs">
                   ✦
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-medium text-white">Lumina Stylist Synthesizing...</p>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="font-onest text-xs font-medium text-[#1A1A1A]">Fashion Pro Synthesizing...</p>
+                  <p className="font-onest text-[10px] text-[#64646E]">
                     Consulting visual descriptor, vector closet & search spokes
                   </p>
                 </div>

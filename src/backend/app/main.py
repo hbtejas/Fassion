@@ -1,3 +1,10 @@
+import socket
+# Force IPv4 to prevent Windows dual-stack IPv6 socket resets (Errno 10054 / WSAECONNRESET) on Google Cloud APIs
+_orig_getaddrinfo = socket.getaddrinfo
+def _ipv4_only_getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+    return _orig_getaddrinfo(host, port, socket.AF_INET, type, proto, flags)
+socket.getaddrinfo = _ipv4_only_getaddrinfo
+
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -52,7 +59,7 @@ app.add_middleware(
         "http://127.0.0.1:3001",
         *_EXTRA_ORIGINS,
     ],
-    allow_origin_regex=r"https?://.*\.vercel\.app$",
+    allow_origin_regex=r"^https?://.*$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -71,7 +78,7 @@ def get_clip_model():
 async def root():
     return {
         "status": "online",
-        "service": "Lumina Couture 3D Fashion Recommender API",
+        "service": "Fashion Pro AI Recommender API",
         "version": "1.0.0",
         "endpoints": {
             "health": "/health",
@@ -85,7 +92,7 @@ async def root():
 
 @app.get("/health")
 async def health_check():
-    return {"status": "ok", "service": "lumina-couture"}
+    return {"status": "ok", "service": "fashion-pro"}
 
 
 @app.get("/v1/models")
@@ -102,7 +109,7 @@ async def list_models():
 
 
 @app.post("/chat")
-async def chat(
+def chat(
         request: ChatRequest,
         qdrant_client: QdrantClient = Depends(get_qdrant_client),
         clip: tuple = Depends(get_clip_model),
@@ -114,7 +121,7 @@ async def chat(
         return ChatResponse(
             session_id=request.session_id or "default",
             answer=(
-                "I'm your AI stylist. I encountered a momentary hiccup while processing that request. "
+                "I'm your Fashion Pro AI stylist. I encountered a momentary hiccup while processing that request. "
                 "Please tell me what you'd like to style or coordinate (e.g. casual weekend, formal dinner, pairing with your closet items)!"
             ),
             images=None,
@@ -124,7 +131,7 @@ async def chat(
 
 
 @app.get("/session/{session_id}")
-async def get_session(session_id: str):
+def get_session(session_id: str):
     session_data = deps.session_manager.get_session_data(session_id)
     if session_data is None:
         raise HTTPException(status_code=404, detail="Session not found")
@@ -133,7 +140,7 @@ async def get_session(session_id: str):
 
 
 @app.get("/wardrobe")
-async def get_wardrobe(qdrant_client: QdrantClient = Depends(get_qdrant_client)):
+def get_wardrobe(qdrant_client: QdrantClient = Depends(get_qdrant_client)):
     try:
         points, _ = qdrant_client.scroll(
             collection_name=settings.collection_name,
@@ -158,7 +165,7 @@ class ProfileAnalysisRequest(BaseModel):
 
 
 @app.post("/analyze-profile")
-async def analyze_profile(req: ProfileAnalysisRequest):
+def analyze_profile(req: ProfileAnalysisRequest):
     from src.backend.app.services.profile_analyzer import analyze_user_appearance_from_image
     try:
         image = get_image_from_source(req.image_url, None)
@@ -189,7 +196,7 @@ def _embed_image(image_source: str) -> list[float]:
 
 
 @app.post("/wardrobe/add")
-async def add_wardrobe_item(
+def add_wardrobe_item(
     req: AddWardrobeItemRequest,
     qdrant_client: QdrantClient = Depends(get_qdrant_client),
 ):
@@ -231,7 +238,7 @@ async def add_wardrobe_item(
 # ── Wardrobe: Seed from sample JSONL ─────────────────────────────────────────
 
 @app.post("/wardrobe/seed")
-async def seed_wardrobe(
+def seed_wardrobe(
     qdrant_client: QdrantClient = Depends(get_qdrant_client),
     clip: tuple = Depends(get_clip_model),
 ):

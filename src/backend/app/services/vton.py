@@ -72,18 +72,26 @@ def create_virtual_try_on_image(session_id: str):
         if model_image_source is None:
             return "[ERROR] User has not uploaded his / her photo yet."
 
-        item_image_sources = [deps.session_manager.get_image_source(session_id, item_image_id) for item_image_id in item_image_ids]
+        item_image_sources = [
+            deps.session_manager.get_image_source(session_id, item_image_id)
+            for item_image_id in item_image_ids
+        ]
+        valid_sources = [s for s in item_image_sources if s is not None]
+        if not valid_sources:
+            return "[ERROR] None of the specified fashion item image IDs were found in the current session."
 
-        model_image = get_image_from_source(model_image_source.path, model_image_source.bbox)
-        item_images = [get_image_from_source(item_image_source.path, item_image_source.bbox) for item_image_source in item_image_sources]
+        try:
+            model_image = get_image_from_source(model_image_source.path, model_image_source.bbox)
+            item_images = [get_image_from_source(s.path, s.bbox) for s in valid_sources]
 
-        image_bytes, mime_type = virtual_try_on_agent(model_image, item_images)
-        virtual_try_on_image = bytes_to_base64_data_url(image_bytes, mime_type)
-        virtual_try_on_image_id = deps.session_manager.store_image_source(
-            session_id,
-            ImageSource(path=virtual_try_on_image, bbox=None),
-        )
-
-        return virtual_try_on_image_id
+            image_bytes, mime_type = virtual_try_on_agent(model_image, item_images)
+            virtual_try_on_image = bytes_to_base64_data_url(image_bytes, mime_type)
+            virtual_try_on_image_id = deps.session_manager.store_image_source(
+                session_id,
+                ImageSource(path=virtual_try_on_image, bbox=None),
+            )
+            return virtual_try_on_image_id
+        except Exception as e:
+            return f"[ERROR] Virtual try-on rendering encountered an issue: {str(e)}"
 
     return get_virtual_try_on_image

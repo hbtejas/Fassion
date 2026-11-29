@@ -12,15 +12,13 @@ const NODES = [
     icon: "👁️",
     desc: "Multimodal visual feature extraction & garment classification",
     tech: "Gemini Vision + CLIP",
-    color: "from-amber-500/20 to-orange-500/10 border-amber-500/40 text-amber-300",
   },
   {
     id: "vton",
     name: "VTON Tool",
-    icon: "📸",
+    icon: "📷",
     desc: "Generative Virtual Try-On synthesis on user portrait",
     tech: "Gemini 3 Pro Image",
-    color: "from-fuchsia-500/20 to-pink-500/10 border-fuchsia-500/40 text-fuchsia-300",
   },
   {
     id: "retrieval",
@@ -28,24 +26,21 @@ const NODES = [
     icon: "🧥",
     desc: "Cosine similarity search across indexed wardrobe vectors",
     tech: "Qdrant + Fashion-CLIP 512d",
-    color: "from-rose-500/20 to-red-500/10 border-rose-500/50 text-rose-300",
     badge: "Active DB (23 Items)",
   },
   {
     id: "recommender",
     name: "Recommender Tool",
-    icon: "✨",
-    desc: "Haute-couture outfit combination & harmony analysis",
+    icon: "✦",
+    desc: "Bespoke outfit combination & color harmony analysis",
     tech: "Gemini 3.1 Flash",
-    color: "from-emerald-500/20 to-teal-500/10 border-emerald-500/40 text-emerald-300",
   },
   {
     id: "search",
-    name: "Internet Search Tool",
-    icon: "🌐",
-    desc: "Real-time web discovery for trending fashion & luxury items",
-    tech: "DuckDuckGo API",
-    color: "from-sky-500/20 to-blue-500/10 border-sky-500/40 text-sky-300",
+    name: "Marketplace Search Tool",
+    icon: "🛍️",
+    desc: "Real-time web discovery for Amazon, Flipkart & Meesho",
+    tech: "E-Commerce Scraper",
   },
 ];
 
@@ -57,29 +52,29 @@ export default function AgentNetworkModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1A1A1A]/50 backdrop-blur-sm p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="relative max-w-3xl w-full glass-panel rounded-3xl p-6 sm:p-8 border border-[#d4af37]/30 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
+        className="relative max-w-3xl w-full bg-[#FFFFFF] rounded-[16px] p-6 sm:p-8 border border-[#DADADE] shadow-[0px_18px_32px_-20px_rgba(55,55,60,0.28)] overflow-hidden max-h-[90vh] flex flex-col font-onest"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+        <div className="flex items-center justify-between pb-4 border-b border-[#DADADE] mb-6">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl">🕸️</span>
-              <h3 className="text-xl font-serif font-bold text-white tracking-wide">
+              <span className="text-[#527475] text-base">✦</span>
+              <h3 className="font-prata text-xl text-[#1A1A1A] font-normal">
                 Multi-Agent Architecture & Tool Network
               </h3>
             </div>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="font-onest text-xs text-[#64646E] mt-1">
               Autonomous LangGraph orchestrator directing 5 specialized fashion tool spokes
             </p>
           </div>
           <button
             onClick={onClose}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-white"
+            className="flex h-7 w-7 items-center justify-center rounded-[6px] bg-[#F0F1EF] hover:bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE] transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -88,52 +83,52 @@ export default function AgentNetworkModal({
         {/* Interactive Network Diagram */}
         <div className="overflow-y-auto pr-1 flex-1 space-y-6">
           {/* Central Hub Card */}
-          <div className="mx-auto max-w-md p-5 rounded-2xl bg-gradient-to-br from-[#d4af37]/20 via-[#181d2a] to-[#0d1017] border-2 border-[#d4af37]/60 shadow-xl text-center relative">
-            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-bold bg-[#d4af37] text-black tracking-wider uppercase shadow">
+          <div className="mx-auto max-w-md p-5 rounded-[16px] bg-[#E4E0D5] border border-[#DADADE] shadow-sm text-center relative">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-[5px] font-exo2 text-[9px] font-semibold bg-[#1A1A1A] text-[#FFFFFF] tracking-wider uppercase">
               Central Orchestrator
             </div>
-            <div className="text-3xl mb-2">⚡</div>
-            <h4 className="text-lg font-serif font-bold text-[#fcebc2]">
+            <div className="text-2xl mb-1 text-[#1A1A1A]">⚡</div>
+            <h4 className="font-prata text-base text-[#1A1A1A] font-normal">
               Stylist Agent (LangGraph Hub)
             </h4>
-            <p className="text-xs text-gray-300 mt-1">
-              Maintains conversation state, analyzes user intention, routes to specialist tools, and synthesizes the final bespoke styling recommendation.
+            <p className="font-onest text-xs text-[#44464A] mt-1 leading-[18px]">
+              Maintains session state, parses fashion queries, routes requests to specialist tools, and synthesizes bespoke wardrobe recommendations.
             </p>
-            <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] bg-white/5 border border-white/10 text-gray-400">
+            <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-[5px] font-exo2 text-[10px] bg-[#FFFFFF] border border-[#DADADE] text-[#44464A]">
               <span>Model: Gemini 3.1 Flash</span>
               <span>•</span>
-              <span className="text-emerald-400">● Live</span>
+              <span className="text-[#527475] font-semibold">● Ready</span>
             </div>
           </div>
 
           {/* Connected Spokes Grid */}
           <div>
-            <h5 className="text-xs font-semibold text-[#d4af37] uppercase tracking-wider mb-3">
+            <h5 className="font-exo2 text-[10px] font-semibold text-[#527475] uppercase tracking-wider mb-3">
               Specialist Spoke Tools (Bidirectional Protocol)
             </h5>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {NODES.map((node) => (
                 <div
                   key={node.id}
-                  className={`p-4 rounded-2xl border bg-gradient-to-br transition-all hover:scale-[1.01] ${node.color}`}
+                  className="p-4 rounded-[6px] border border-[#DADADE] bg-[#F0F1EF] hover:border-[#527475] transition-all"
                 >
                   <div className="flex items-start justify-between mb-1.5">
                     <div className="flex items-center gap-2">
-                      <span className="text-2xl">{node.icon}</span>
-                      <h5 className="text-sm font-bold text-white">{node.name}</h5>
+                      <span className="text-xl text-[#527475]">{node.icon}</span>
+                      <h5 className="font-onest text-sm font-medium text-[#1A1A1A]">{node.name}</h5>
                     </div>
                     {node.badge && (
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-500/30 text-rose-200 border border-rose-500/50">
+                      <span className="px-2 py-0.5 rounded-[5px] font-exo2 text-[9px] font-semibold bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]">
                         {node.badge}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-300 mb-2 leading-relaxed">
+                  <p className="font-onest text-xs text-[#64646E] mb-2 leading-relaxed">
                     {node.desc}
                   </p>
-                  <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[10px] text-gray-400">
+                  <div className="flex items-center justify-between pt-2 border-t border-[#DADADE] font-exo2 text-[10px] text-[#64646E]">
                     <span>Engine: {node.tech}</span>
-                    <span className="text-emerald-400 font-medium">Ready</span>
+                    <span className="text-[#527475] font-semibold">Ready</span>
                   </div>
                 </div>
               ))}
@@ -142,13 +137,13 @@ export default function AgentNetworkModal({
         </div>
 
         {/* Footer */}
-        <div className="pt-4 border-t border-white/10 flex justify-between items-center text-xs text-gray-400">
-          <span>Real-time Multi-Agent Loop Enabled</span>
+        <div className="pt-4 border-t border-[#DADADE] flex justify-between items-center text-xs font-onest text-[#64646E]">
+          <span className="font-exo2 text-[10px]">Real-time Multi-Agent Loop Active</span>
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-gold-gradient text-black font-semibold text-xs hover:brightness-110"
+            className="btn-fashn-primary px-4 py-2 rounded-[6px] text-xs"
           >
-            Back to Stylist
+            Back to Studio
           </button>
         </div>
       </div>

@@ -5,60 +5,53 @@ import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import ThreeFashionScene from "@/components/ThreeFashionScene";
 import Card3DTilt from "@/components/Card3DTilt";
-
-import { useAuth, DEMO_CREDENTIALS } from "@/context/AuthContext";
+import Logo from "@/components/Logo";
+import { useAuth } from "@/context/AuthContext";
 
 const FEATURES = [
   {
-    icon: "💎",
-    title: "Haute Silhouette & Fit Tailoring",
-    desc: "Personalized silhouette matching and custom tailoring recommendations based on body frame, posture, and proportion analysis.",
-    accent: "from-amber-500/20 to-yellow-500/5 border-amber-500/40 text-amber-300",
-    tag: "AI Tailoring",
+    icon: "✦",
+    title: "Silhouette & Fit Tailoring",
+    desc: "Bespoke silhouette classification and custom tailoring guidelines based on body frame, posture, and proportion analysis.",
+    tag: "Silhouette AI",
   },
-
   {
-    icon: "✨",
-    title: "Personal Visage & Color Harmonies",
-    desc: "Upload a portrait to compute your undertone, skin radiance, flattering color palettes, and custom styling advice.",
-    accent: "from-purple-500/20 to-indigo-500/5 border-purple-500/40 text-purple-300",
+    icon: "◈",
+    title: "Visage & Complexion Harmonies",
+    desc: "Analyze skin undertones and radiance to compute flattering color swatches and personalized styling palettes.",
     tag: "Gemini Vision",
   },
   {
-    icon: "🧥",
+    icon: "⬡",
     title: "Qdrant Vector Smart Closet",
-    desc: "Sub-50ms cosine similarity search matching retrieved fashion pieces with 512-dimension multimodal CLIP embeddings.",
-    accent: "from-cyan-500/20 to-blue-500/5 border-cyan-500/40 text-cyan-300",
+    desc: "Sub-50ms cosine similarity matching retrieved fashion pieces with 512-dimension multimodal CLIP embeddings.",
     tag: "Vector DB",
   },
   {
-    icon: "🛍️",
-    title: "Live E-Commerce Finds",
-    desc: "Real-time search scraping and recommending matching products from Amazon, Flipkart, and Meesho within your budget.",
-    accent: "from-emerald-500/20 to-teal-500/5 border-emerald-500/40 text-emerald-300",
-    tag: "Real-Time",
+    icon: "◇",
+    title: "Live E-Commerce Discovery",
+    desc: "Real-time search discovering matching designer apparel from Amazon, Flipkart, and Meesho within your budget.",
+    tag: "Marketplace",
   },
   {
-    icon: "📸",
+    icon: "⬢",
     title: "Generative Virtual Try-On",
-    desc: "Preview how complete ensembles drape onto your uploaded model photo using advanced multi-agent image synthesis.",
-    accent: "from-rose-500/20 to-pink-500/5 border-rose-500/40 text-rose-300",
-    tag: "VTON Tool",
+    desc: "Preview how complete ensembles drape onto your uploaded model photo using advanced multi-agent synthesis.",
+    tag: "VTON Engine",
   },
   {
-    icon: "🕸️",
+    icon: "❖",
     title: "Autonomous Agent Orchestrator",
     desc: "LangGraph hub coordinating 5 specialist spokes: Descriptor, VTON, Recommender, Web Search, and Vector Retrieval.",
-    accent: "from-orange-500/20 to-amber-500/5 border-orange-500/40 text-orange-300",
     tag: "LangGraph",
   },
 ];
 
 const PROMPTS = [
-  "✨ 'Analyze my skin tone & silhouette and recommend an emerald cocktail gown'",
-  "🛍️ 'Find a velvet blazer under ₹2,999 on Amazon and Flipkart that matches my trousers'",
-  "🍸 'Assemble a gala look combining my black stilettos and silk trench coat'",
-  "💼 'Style a sharp executive boardroom outfit with tailored wide-leg trousers'",
+  "Analyze my skin tone & silhouette and recommend an emerald cocktail gown",
+  "Find a velvet blazer under ₹2,999 on Amazon and Flipkart that matches my trousers",
+  "Assemble a gala look combining my black stilettos and silk trench coat",
+  "Style a sharp executive boardroom outfit with tailored wide-leg trousers",
 ];
 
 export default function LandingPage() {
@@ -68,54 +61,51 @@ export default function LandingPage() {
   useEffect(() => {
     const timer = setInterval(() => {
       setActivePrompt((prev) => (prev + 1) % PROMPTS.length);
-    }, 3800);
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-white selection:bg-[#d4af37]/30 selection:text-[#fcebc2] overflow-x-hidden">
+    <div className="min-h-screen bg-[#EEF0ED] text-[#1A1A1A] font-onest selection:bg-[#E4E0D5] selection:text-[#1A1A1A] overflow-x-hidden">
       {/* Universal Navbar */}
       <Navbar />
 
-      {/* Hero Section with Interactive 3D WebGL Canvas */}
-      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        {/* Ambient Gradient Flares */}
-        <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-gradient-to-tr from-[#d4af37]/15 to-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute top-40 right-10 w-[420px] h-[420px] bg-gradient-to-bl from-cyan-500/15 to-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
-
+      {/* Hero Section */}
+      <section className="relative pt-12 pb-20 md:pt-20 md:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Hero Copy & CTA */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#d4af37]/20 via-purple-500/15 to-cyan-500/20 border border-[#d4af37]/40 backdrop-blur-md shadow-lg shadow-[#d4af37]/10">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-xs font-semibold tracking-wider uppercase text-[#fcebc2]">
-                Lumina Couture Atelier 2026
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_1px_0px_0px_rgba(255,255,255,0.1)_inset]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />
+              <span className="font-exo2 text-[10px] font-semibold tracking-wider uppercase text-[#527475]">
+                FASHION PRO · AI STUDIO 2026
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-extrabold tracking-tight text-white leading-[1.12]">
-              The Premier <span className="text-gradient-gold">Generative AI</span> Haute-Couture Platform
+            <h1 className="font-prata text-4xl sm:text-5xl lg:text-9 font-normal tracking-tight text-[#1A1A1A] leading-[1.08]">
+              Next-Gen AI for <br />
+              <span className="italic text-[#527475]">Fashion & Styling</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-gray-300 max-w-2xl font-light leading-relaxed">
-              Experience personalized styling with bespoke silhouette curation, multi-agent wardrobe retrieval, complexion harmony vectors, and real-time e-commerce intelligence.
+            <p className="font-onest text-base sm:text-lg text-[#44464A] max-w-2xl font-normal leading-[24px]">
+              Fashion Pro delivers intelligent silhouette analysis, vector wardrobe retrieval, complexion harmony swatches, and real-time e-commerce discovery for creators and stylists.
             </p>
 
             {/* Interactive Rotating Prompt Preview */}
-            <div className="p-4 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md max-w-xl">
-              <span className="text-[10px] uppercase font-mono tracking-wider text-gray-400 block mb-1">
-                Try asking Lumina:
+            <div className="p-4 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] max-w-xl">
+              <span className="font-exo2 text-[10px] uppercase font-semibold tracking-wider text-[#527475] block mb-1">
+                Ask Fashion Pro Stylist:
               </span>
-              <p className="text-sm font-medium text-[#fcebc2] transition-all duration-300 min-h-[44px] flex items-center">
-                {PROMPTS[activePrompt]}
+              <p className="font-onest text-sm font-medium text-[#1A1A1A] transition-all duration-300 min-h-[44px] flex items-center">
+                &ldquo;{PROMPTS[activePrompt]}&rdquo;
               </p>
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/app"
-                className="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-sm shadow-xl shadow-[#d4af37]/25 hover:brightness-110 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2 group cursor-pointer"
+                className="btn-fashn-primary px-6 py-3 rounded-[6px] text-sm group"
               >
                 <span>Launch Stylist Studio</span>
                 <span className="transform group-hover:translate-x-1 transition-transform">→</span>
@@ -123,45 +113,44 @@ export default function LandingPage() {
 
               <Link
                 href="/login"
-                className="px-6 py-3.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-sm border border-white/10 hover:border-white/25 transition-all flex items-center gap-2"
+                className="btn-fashn-secondary px-5 py-3 rounded-[6px] text-sm"
               >
-                <span>🔑</span>
                 <span>Sign In / Demo Access</span>
               </Link>
 
               <Link
                 href="/dashboard"
-                className="px-5 py-3.5 rounded-2xl bg-transparent hover:bg-white/5 text-gray-400 hover:text-white text-sm font-medium transition-all"
+                className="px-4 py-3 rounded-[6px] text-[#527475] hover:text-[#1A1A1A] text-sm font-medium transition-colors"
               >
-                Explore Smart Closet →
+                Smart Closet →
               </Link>
             </div>
 
-            {/* Quick Demo Credentials Reminder */}
-            <div className="flex items-center gap-4 pt-3 text-xs text-gray-400">
+            {/* Quick Demo Credentials */}
+            <div className="flex items-center gap-4 pt-2 text-xs text-[#64646E] font-onest">
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                <span>Admin: <code className="text-[#fcebc2]">admin@luminacouture.ai</code></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />
+                <span>Admin: <code className="font-exo2 text-[#1A1A1A] font-medium">admin@luminacouture.ai</code></span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
-                <span>VIP: <code className="text-[#fcebc2]">vip@luminacouture.ai</code></span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />
+                <span>VIP: <code className="font-exo2 text-[#1A1A1A] font-medium">vip@luminacouture.ai</code></span>
               </div>
             </div>
           </div>
 
           {/* Right Column: 3D Interactive Three.js Gem Showcase */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-            <Card3DTilt maxTilt={10} className="w-full">
-              <div className="relative rounded-3xl p-6 bg-gradient-to-b from-[#141824]/90 to-[#0b0e16]/95 border border-[#d4af37]/35 shadow-2xl backdrop-blur-2xl overflow-hidden">
-                <div className="flex items-center justify-between pb-3 mb-2 border-b border-white/10">
+            <Card3DTilt maxTilt={8} className="w-full">
+              <div className="relative rounded-[16px] p-6 bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_18px_55px_-32px_rgba(55,55,60,0.24)] overflow-hidden">
+                <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#DADADE]">
                   <div className="flex items-center gap-2">
-                    <span className="text-base">✦</span>
-                    <span className="text-xs font-semibold text-white tracking-widest uppercase">
-                      Interactive 3D Faceted Gem
+                    <span className="text-[#527475] text-sm">✦</span>
+                    <span className="font-exo2 text-[10px] font-semibold text-[#1A1A1A] tracking-wider uppercase">
+                      Fashion Pro Runway Gem
                     </span>
                   </div>
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">
+                  <span className="font-exo2 text-[10px] px-2 py-0.5 rounded-[5px] bg-[#F0F1EF] text-[#527475] border border-[#DADADE]">
                     WebGL 60FPS
                   </span>
                 </div>
@@ -170,13 +159,13 @@ export default function LandingPage() {
                   <ThreeFashionScene className="w-full h-full" />
                 </div>
 
-                <div className="mt-2 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-                  <span className="text-gray-400">Move mouse to tilt & rotate</span>
+                <div className="mt-2 pt-3 border-t border-[#DADADE] flex items-center justify-between text-xs font-onest">
+                  <span className="text-[#64646E]">Interactive 3D viewport</span>
                   <Link
                     href="/app"
-                    className="text-[#d4af37] hover:underline font-semibold flex items-center gap-1"
+                    className="text-[#527475] hover:text-[#1A1A1A] font-medium flex items-center gap-1 transition-colors"
                   >
-                    <span>Open in Studio</span>
+                    <span>Open Studio</span>
                     <span>↗</span>
                   </Link>
                 </div>
@@ -187,85 +176,84 @@ export default function LandingPage() {
       </section>
 
       {/* Silhouette & Tailoring Showcase Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#DADADE]">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37] font-semibold">
-            Bespoke Styling Engine
+          <span className="font-exo2 text-[10px] uppercase tracking-wider text-[#527475] font-semibold">
+            Bespoke Styling Architecture
           </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">
-            Personal Visage & Silhouette Intelligence
+          <h2 className="font-prata text-3xl sm:text-4xl font-normal text-[#1A1A1A] mt-2">
+            Visage & Silhouette Intelligence
           </h2>
-          <p className="text-sm text-gray-400 mt-3 leading-relaxed">
-            Our multi-agent vision framework analyzes body lines, posture harmony, and undertones to engineer custom styling guidelines.
+          <p className="font-onest text-sm text-[#44464A] mt-3 leading-[20px]">
+            Fashion Pro multi-agent vision framework computing posture proportions, undertones, and flattering apparel guidelines.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-[#d4af37]/40 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-2xl mb-4">
+          <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+            <div className="w-10 h-10 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] flex items-center justify-center text-lg text-[#527475] mb-4">
               📐
             </div>
-            <h4 className="text-base font-serif font-bold text-white mb-2">Precision Silhouette Analysis</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Automatically determines body frame balance (Hourglass, Pear, Rectangle, Athletic, Inverted Triangle) and provides tailored necklines, hemlines, and waist-cinching advice.
+            <h4 className="font-prata text-lg font-normal text-[#1A1A1A] mb-2">Precision Silhouette Analysis</h4>
+            <p className="font-onest text-xs text-[#64646E] leading-relaxed">
+              Determines body frame balance (Hourglass, Pear, Rectangle, Athletic, Inverted Triangle) and provides tailored necklines, hemlines, and waist-cinching advice.
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-purple-500/40 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-2xl mb-4">
+          <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+            <div className="w-10 h-10 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] flex items-center justify-center text-lg text-[#527475] mb-4">
               🎨
             </div>
-            <h4 className="text-base font-serif font-bold text-white mb-2">Flattering Radiance Swatches</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
+            <h4 className="font-prata text-lg font-normal text-[#1A1A1A] mb-2">Flattering Radiance Swatches</h4>
+            <p className="font-onest text-xs text-[#64646E] leading-relaxed">
               Calculates seasonal color harmonies (Warm Autumn, Cool Winter, Soft Summer, Bright Spring) with interactive color swatches that enhance your natural complexion.
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 transition-all">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-2xl mb-4">
+          <div className="p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all">
+            <div className="w-10 h-10 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] flex items-center justify-center text-lg text-[#527475] mb-4">
               ⚡
             </div>
-            <h4 className="text-base font-serif font-bold text-white mb-2">Direct Marketplace Discovery</h4>
-            <p className="text-xs text-gray-400 leading-relaxed">
-              Connects directly to live marketplaces (Amazon, Flipkart, Meesho) to discover matching luxury and everyday apparel that fits your generated silhouette recommendation.
+            <h4 className="font-prata text-lg font-normal text-[#1A1A1A] mb-2">Live Marketplace Discovery</h4>
+            <p className="font-onest text-xs text-[#64646E] leading-relaxed">
+              Queries live marketplaces (Amazon, Flipkart, Meesho) in real-time to locate pieces tailored to your exact generated palette and body archetype.
             </p>
           </div>
         </div>
       </section>
 
-
-      {/* Features Grid with 3D Card Tilt */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/5">
+      {/* Features Grid */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#DADADE]">
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37] font-semibold">
-            Atelier Architecture
+          <span className="font-exo2 text-[10px] uppercase tracking-wider text-[#527475] font-semibold">
+            System Capabilities
           </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white mt-2">
-            Six Autonomous AI Spokes Powered by LangGraph
+          <h2 className="font-prata text-3xl sm:text-4xl font-normal text-[#1A1A1A] mt-2">
+            Autonomous Multi-Agent Architecture
           </h2>
-          <p className="text-sm text-gray-400 mt-3 leading-relaxed">
-            Hover over any card to experience responsive 3D perspective physics.
+          <p className="font-onest text-sm text-[#44464A] mt-3 leading-[20px]">
+            Fashion Pro LangGraph orchestrator managing five specialist tools for recommendation, vector search, and virtual try-on.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURES.map((feat, idx) => (
-            <Card3DTilt key={idx} maxTilt={12}>
-              <div
-                className={`h-full p-6 rounded-3xl border bg-gradient-to-br backdrop-blur-xl transition-all shadow-xl ${feat.accent}`}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-3xl">{feat.icon}</span>
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-white/10 text-white font-semibold">
-                    {feat.tag}
-                  </span>
+            <Card3DTilt key={idx} maxTilt={8}>
+              <div className="h-full p-6 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] hover:border-[#527475] transition-all flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xl text-[#527475]">{feat.icon}</span>
+                    <span className="font-exo2 text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-[5px] bg-[#F0F1EF] text-[#527475] border border-[#DADADE]">
+                      {feat.tag}
+                    </span>
+                  </div>
+                  <h3 className="font-prata text-lg font-normal text-[#1A1A1A] mb-2">
+                    {feat.title}
+                  </h3>
+                  <p className="font-onest text-xs text-[#64646E] leading-relaxed">
+                    {feat.desc}
+                  </p>
                 </div>
-                <h3 className="text-lg font-serif font-bold text-white mb-2">
-                  {feat.title}
-                </h3>
-                <p className="text-xs text-gray-300 leading-relaxed">
-                  {feat.desc}
-                </p>
               </div>
             </Card3DTilt>
           ))}
@@ -274,29 +262,29 @@ export default function LandingPage() {
 
       {/* Bottom CTA Banner */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
-        <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-r from-[#d4af37]/20 via-[#1a1e2c] to-purple-900/30 border border-[#d4af37]/40 shadow-2xl relative overflow-hidden">
-          <div className="relative z-10 space-y-5">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#d4af37] font-semibold">
-              Ready for Real-World Haute Couture
+        <div className="p-10 sm:p-14 rounded-[16px] bg-[#E4E0D5] border border-[#DADADE] shadow-[0px_18px_55px_-32px_rgba(55,55,60,0.24)] relative overflow-hidden">
+          <div className="relative z-10 space-y-4">
+            <span className="font-exo2 text-[10px] uppercase tracking-wider text-[#527475] font-semibold">
+              Conversion-Focused Studio
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-white">
-              Step Into the Lumina Couture Atelier Today
+            <h2 className="font-prata text-3xl sm:text-4xl font-normal text-[#1A1A1A]">
+              Experience Fashion Pro Today
             </h2>
-            <p className="text-sm text-gray-300 max-w-xl mx-auto leading-relaxed">
-              Login as Admin or VIP Stylist with 1-click credentials to access your smart closet, personal silhouette styling studio, and multi-agent recommendations.
+            <p className="font-onest text-sm text-[#44464A] max-w-xl mx-auto leading-[20px]">
+              Sign in with 1-click credentials to access your smart closet, personal silhouette styling studio, and multi-agent recommendations.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
               <Link
                 href="/app"
-                className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#d4af37] via-[#f5d77f] to-[#c5a059] text-black font-bold text-sm shadow-xl hover:brightness-110 transition-all cursor-pointer"
+                className="btn-fashn-primary px-6 py-3 rounded-[6px] text-sm"
               >
                 Launch Studio Now →
               </Link>
               <Link
                 href="/login"
-                className="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
+                className="btn-fashn-secondary px-5 py-3 rounded-[6px] text-sm"
               >
-                🔑 Sign In / Demo Credentials
+                Sign In / Demo Credentials
               </Link>
             </div>
           </div>
@@ -304,17 +292,14 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 py-8 text-center text-xs text-gray-500">
+      <footer className="border-t border-[#DADADE] bg-[#F0F1EF] py-8 text-center text-xs font-onest text-[#64646E]">
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-[#d4af37] font-serif font-bold">LUMINA COUTURE</span>
-            <span>· Next-Gen Generative 3D Fashion</span>
-          </div>
+          <Logo size="sm" />
           <div className="flex items-center gap-4">
-            <Link href="/login" className="hover:text-white transition-colors">Login</Link>
-            <Link href="/app" className="hover:text-white transition-colors">3D Stylist</Link>
-            <Link href="/dashboard" className="hover:text-white transition-colors">Smart Closet</Link>
-            <Link href="/admin" className="hover:text-white transition-colors">Admin Engine</Link>
+            <Link href="/login" className="hover:text-[#1A1A1A] transition-colors">Login</Link>
+            <Link href="/app" className="hover:text-[#1A1A1A] transition-colors">AI Stylist</Link>
+            <Link href="/dashboard" className="hover:text-[#1A1A1A] transition-colors">Smart Closet</Link>
+            <Link href="/admin" className="hover:text-[#1A1A1A] transition-colors">Admin Hub</Link>
           </div>
         </div>
       </footer>
