@@ -7,6 +7,7 @@ import Card3DTilt from "@/components/Card3DTilt";
 import { useAuth } from "@/context/AuthContext";
 import { getWardrobe, seedWardrobe } from "@/lib/api";
 import { WardrobeItem } from "@/types";
+import { getRealisticWardrobeImage, REALISTIC_CATEGORY_FALLBACKS } from "@/components/WardrobeDrawer";
 
 interface QdrantStats {
   collection: string;
@@ -285,7 +286,7 @@ export default function AdminPage() {
                       Client
                     </span>
                   </div>
-                  <div className="font-onest text-sm font-medium text-[#1A1A1A]">Camille Laurent</div>
+                  <div className="font-onest text-sm font-medium text-[#1A1A1A]">Harshith S</div>
                   <div className="p-2.5 rounded-[6px] bg-[#FFFFFF] border border-[#DADADE] font-exo2 text-xs text-[#44464A] space-y-1">
                     <div>Email: <span className="text-[#1A1A1A] font-medium">vip@luminacouture.ai</span></div>
                     <div>Pass: <span className="text-[#527475] font-medium">user123</span></div>
@@ -345,7 +346,15 @@ export default function AdminPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {items.map((item) => (
                 <div key={item.id} className="p-2.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-sm flex flex-col">
-                  <img src={item.image_url} alt={item.label} className="w-full h-32 rounded-[6px] object-cover mb-2" />
+                  <img
+                    src={getRealisticWardrobeImage(item.image_url, item.label)}
+                    alt={item.label}
+                    className="w-full h-32 rounded-[6px] object-cover mb-2"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
+                    }}
+                  />
                   <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
                   <span className="font-exo2 text-[10px] text-[#64646E]">#{String(item.id).slice(0, 8)}</span>
                 </div>

@@ -7,6 +7,7 @@ import Card3DTilt from "@/components/Card3DTilt";
 import { useAuth } from "@/context/AuthContext";
 import { getWardrobe } from "@/lib/api";
 import { WardrobeItem } from "@/types";
+import { getRealisticWardrobeImage, REALISTIC_CATEGORY_FALLBACKS } from "@/components/WardrobeDrawer";
 
 const QUICK_PROMPTS = [
   { icon: "👗", label: "Today's Ensemble", prompt: "Recommend an outfit for today from my wardrobe pieces" },
@@ -54,7 +55,7 @@ export default function DashboardPage() {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="font-prata text-2xl sm:text-3xl font-normal text-[#1A1A1A]">
-                    {user?.name || "Camille Laurent"}
+                    {user?.name || "Harshith S"}
                   </h1>
                   <span className="font-exo2 text-[10px] font-semibold uppercase px-2.5 py-0.5 rounded-[5px] bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]">
                     {user?.tier || "VIP Stylist Client"}
@@ -217,9 +218,13 @@ export default function DashboardPage() {
                   >
                     <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
                       <img
-                        src={item.image_url}
+                        src={getRealisticWardrobeImage(item.image_url, item.label)}
                         alt={item.label}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src =
+                            REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
+                        }}
                       />
                     </div>
                     <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>

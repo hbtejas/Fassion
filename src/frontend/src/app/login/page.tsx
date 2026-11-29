@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth, DEMO_CREDENTIALS, UserRole } from "@/context/AuthContext";
-import ThreeFashionScene from "@/components/ThreeFashionScene";
+import EditorialShowcase from "@/components/EditorialShowcase";
 import Card3DTilt from "@/components/Card3DTilt";
 import Logo from "@/components/Logo";
 
@@ -71,24 +71,9 @@ export default function LoginPage() {
       {/* Main Login Workspace */}
       <main className="relative z-10 flex-1 flex items-center justify-center px-4 py-8">
         <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          {/* Left Column: 3D Interactive Visualizer Showcase */}
-          <div className="lg:col-span-6 hidden lg:flex flex-col items-center justify-center p-6 text-center">
-            <div className="w-full max-w-md h-[360px] relative rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_2px_12px_-2px_rgba(175,162,158,0.35)] p-4">
-              <ThreeFashionScene className="w-full h-full" />
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-[5px] bg-[#FFFFFF] border border-[#DADADE] font-exo2 text-[10px] text-[#527475] flex items-center gap-2 shadow-sm">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#527475]" />
-                <span>Interactive 3D Runway Gem · Drag to Rotate</span>
-              </div>
-            </div>
-
-            <div className="mt-4 max-w-sm">
-              <h3 className="font-prata text-2xl font-normal text-[#1A1A1A]">
-                Fashion Pro AI Studio
-              </h3>
-              <p className="font-onest text-xs text-[#64646E] mt-2 leading-[20px]">
-                Sign in to access vector smart closet retrieval, complexion undertone vectors, silhouette analysis, and multi-agent recommendations.
-              </p>
-            </div>
+          {/* Left Column: Luxury Fashion Editorial Showcase */}
+          <div className="lg:col-span-6 hidden lg:flex flex-col items-center justify-center p-2">
+            <EditorialShowcase />
           </div>
 
           {/* Right Column: Login Card */}

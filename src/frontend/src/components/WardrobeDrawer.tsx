@@ -27,6 +27,29 @@ const CLOTHING_LABELS = [
   "Other",
 ];
 
+export const REALISTIC_CATEGORY_FALLBACKS: Record<string, string> = {
+  "Shirts & Tops": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80",
+  "Pants": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80",
+  "Dresses": "https://images.unsplash.com/photo-1539109136-85eda5ef3509?w=500&q=80",
+  "Coats & Jackets": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80",
+  "Shoes": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80",
+  "Handbags": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80",
+  "Jewelry": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&q=80",
+  "Sunglasses": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&q=80",
+  "Skirts": "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=500&q=80",
+  "Sweaters": "https://images.unsplash.com/photo-1620799139834-6b8f844fbe61?w=500&q=80",
+  "Scarves & Shawls": "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=500&q=80",
+  "Accessories": "https://images.unsplash.com/photo-1508296695146-257a814070b4?w=500&q=80",
+  "default": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=500&q=80",
+};
+
+export const getRealisticWardrobeImage = (url?: string, label?: string): string => {
+  if (url && (url.startsWith("http") || url.startsWith("data:image")) && !url.includes("pinimg.com")) {
+    return url;
+  }
+  return REALISTIC_CATEGORY_FALLBACKS[label || ""] || REALISTIC_CATEGORY_FALLBACKS["default"];
+};
+
 export default function WardrobeDrawer({
   isOpen,
   onClose,
@@ -307,12 +330,12 @@ export default function WardrobeDrawer({
                 >
                   <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
                     <img
-                      src={item.image_url}
+                      src={getRealisticWardrobeImage(item.image_url, item.label)}
                       alt={item.label}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src =
-                          "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Crect width='100' height='100' fill='%23F0F1EF'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23527475' font-size='30'%3E👗%3C/text%3E%3C/svg%3E";
+                          REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
                       }}
                     />
                   </div>

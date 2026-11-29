@@ -25,9 +25,9 @@ export const DEMO_CREDENTIALS = {
   user: {
     email: "vip@luminacouture.ai",
     password: "user123",
-    name: "Camille Laurent",
+    name: "Harshith S",
     role: "user" as UserRole,
-    avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&auto=format&fit=crop&q=80",
+    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
     tier: "VIP Stylist Client",
   },
 };
@@ -59,7 +59,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const stored = localStorage.getItem("lumina_user");
       if (stored) {
-        setUser(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        if (parsed.email === DEMO_CREDENTIALS.user.email) {
+          parsed.name = "Harshith S";
+        }
+        setUser(parsed);
       } else {
         // Default to VIP User session for instant out-of-the-box convenience
         const defaultUser: AuthUser = {

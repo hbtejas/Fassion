@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
-import ThreeFashionScene from "@/components/ThreeFashionScene";
+import EditorialShowcase from "@/components/EditorialShowcase";
 import Card3DTilt from "@/components/Card3DTilt";
 import Logo from "@/components/Logo";
 import { useAuth } from "@/context/AuthContext";
@@ -139,38 +139,9 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Right Column: 3D Interactive Three.js Gem Showcase */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-            <Card3DTilt maxTilt={8} className="w-full">
-              <div className="relative rounded-[16px] p-6 bg-[#FFFFFF] border border-[#DADADE] shadow-[0px_18px_55px_-32px_rgba(55,55,60,0.24)] overflow-hidden">
-                <div className="flex items-center justify-between pb-3 mb-2 border-b border-[#DADADE]">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#527475] text-sm">✦</span>
-                    <span className="font-exo2 text-[10px] font-semibold text-[#1A1A1A] tracking-wider uppercase">
-                      Fashion Pro Runway Gem
-                    </span>
-                  </div>
-                  <span className="font-exo2 text-[10px] px-2 py-0.5 rounded-[5px] bg-[#F0F1EF] text-[#527475] border border-[#DADADE]">
-                    WebGL 60FPS
-                  </span>
-                </div>
-
-                <div className="w-full h-[320px] relative">
-                  <ThreeFashionScene className="w-full h-full" />
-                </div>
-
-                <div className="mt-2 pt-3 border-t border-[#DADADE] flex items-center justify-between text-xs font-onest">
-                  <span className="text-[#64646E]">Interactive 3D viewport</span>
-                  <Link
-                    href="/app"
-                    className="text-[#527475] hover:text-[#1A1A1A] font-medium flex items-center gap-1 transition-colors"
-                  >
-                    <span>Open Studio</span>
-                    <span>↗</span>
-                  </Link>
-                </div>
-              </div>
-            </Card3DTilt>
+          {/* Right Column: Premium Luxury Fashion Editorial Showcase */}
+          <div className="lg:col-span-5 flex flex-col items-center justify-center relative w-full">
+            <EditorialShowcase />
           </div>
         </div>
       </section>
