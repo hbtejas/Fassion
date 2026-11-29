@@ -30,7 +30,7 @@ const CLOTHING_LABELS = [
 export const REALISTIC_CATEGORY_FALLBACKS: Record<string, string> = {
   "Shirts & Tops": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&q=80",
   "Pants": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80",
-  "Dresses": "https://images.unsplash.com/photo-1539109136-85eda5ef3509?w=500&q=80",
+  "Dresses": "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=500&q=80",
   "Coats & Jackets": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80",
   "Shoes": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80",
   "Handbags": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80",
