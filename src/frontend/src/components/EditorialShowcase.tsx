@@ -13,6 +13,8 @@ interface Look {
   season: string;
 }
 
+const FALLBACK_EDITORIAL_IMG = "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85";
+
 const EDITORIAL_LOOKS: Look[] = [
   {
     id: "look-1",
@@ -20,7 +22,7 @@ const EDITORIAL_LOOKS: Look[] = [
     title: "THE NEW COLLECTION",
     subtitle: "Discover the art of modern fashion.",
     tag: "Architectural Drape",
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85",
     season: "Spring / Summer 2026",
   },
   {
@@ -29,7 +31,7 @@ const EDITORIAL_LOOKS: Look[] = [
     title: "MONOCHROME ESSENCE",
     subtitle: "Precision tailoring in pure obsidian & ivory.",
     tag: "Minimalist Cut",
-    image: "https://images.unsplash.com/photo-1539109136-85eda5ef3509?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1200&q=85",
     season: "Capsule Lookbook",
   },
   {
@@ -40,6 +42,15 @@ const EDITORIAL_LOOKS: Look[] = [
     tag: "Atelier Haute",
     image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85",
     season: "Couture Edition",
+  },
+  {
+    id: "look-4",
+    number: "04",
+    title: "AVANT-GARDE COUTURE",
+    subtitle: "Sculptural forms crafted for visionary style.",
+    tag: "Runway Atelier",
+    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85",
+    season: "Paris Fashion Week",
   },
 ];
 
@@ -75,6 +86,12 @@ export const EditorialShowcase: React.FC<EditorialShowcaseProps> = ({ className 
           key={look.id}
           src={look.image}
           alt={look.title}
+          onError={(e) => {
+            const target = e.currentTarget as HTMLImageElement;
+            if (target.src !== FALLBACK_EDITORIAL_IMG) {
+              target.src = FALLBACK_EDITORIAL_IMG;
+            }
+          }}
           className="w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.03] filter brightness-[0.98] contrast-[1.02]"
         />
 

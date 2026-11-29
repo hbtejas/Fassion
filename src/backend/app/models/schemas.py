@@ -79,17 +79,19 @@ class ECommerceProduct(BaseModel):
 
 
 class SkinToneBodyAnalysis(BaseModel):
+    gender: Optional[str] = Field(default="Men / Male", description="Identified gender (e.g. Men / Male, Women / Female, Unisex).")
     skin_tone: str = Field(..., description="Skin tone category (e.g. Fair, Wheatish, Olive, Dusky, Deep).")
     undertone: str = Field(..., description="Undertone classification (Warm, Cool, or Neutral).")
     flattering_colors: List[str] = Field(default_factory=list, description="Colors that strongly complement this complexion.")
     colors_to_avoid: List[str] = Field(default_factory=list, description="Colors that might wash out or clash with this complexion.")
-    body_type: str = Field(..., description="Body silhouette type (e.g. Hourglass, Rectangle, Pear, Inverted Triangle, Apple).")
+    body_type: str = Field(..., description="Body silhouette type (e.g. Hourglass, Rectangle, Pear, Inverted Triangle, Trapezoid, Athletic).")
     silhouette_tips: List[str] = Field(default_factory=list, description="Flattering cuts, necklines, hemlines, and tailoring guidelines.")
 
 
 class AgentResponse(BaseModel):
     answer: str = Field(description="Answer to the question.")
     final_answer: bool = False
+    gender: Optional[str] = Field(default=None, description="Identified gender for the styling recommendations (e.g. Men / Male, Women / Female).")
     tool_calls: List[ToolCall] = Field(default_factory=list)
     images: List[AgentImageResult] = Field(default_factory=list)
     analysis: Optional[SkinToneBodyAnalysis] = None

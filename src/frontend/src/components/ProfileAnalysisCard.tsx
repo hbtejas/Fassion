@@ -92,19 +92,34 @@ export const ProfileAnalysisCard: React.FC<ProfileAnalysisCardProps> = ({ analys
                         ✦
                     </div>
                     <div>
-                        <h4 className="font-prata text-base text-[#1A1A1A] font-normal flex items-center gap-2">
+                        <h4 className="font-prata text-base text-[#1A1A1A] font-normal flex items-center gap-2 flex-wrap">
                             Silhouette & Undertone Analysis
                             <span className="font-exo2 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-[5px] bg-[#E4E0D5] text-[#1A1A1A] border border-[#DADADE]">
                                 Fashion Pro Vision
                             </span>
+                            {analysis.gender && (
+                                <span className="font-exo2 text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-[5px] bg-[#1A1A1A] text-[#FFFFFF] font-semibold shadow-sm">
+                                    ✦ {analysis.gender}
+                                </span>
+                            )}
                         </h4>
                         <p className="font-onest text-xs text-[#64646E]">Bespoke harmony & tailoring guidelines</p>
                     </div>
                 </div>
             </div>
 
-            {/* Core Metrics: Skin Tone, Undertone, Body Silhouette */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+            {/* Core Metrics: Client Profile / Gender, Skin Tone, Undertone, Body Silhouette */}
+            <div className={`grid grid-cols-1 ${analysis.gender ? "sm:grid-cols-4" : "sm:grid-cols-3"} gap-3 mb-4`}>
+                {analysis.gender && (
+                    <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] flex flex-col">
+                        <span className="font-exo2 text-[10px] uppercase tracking-wider text-[#64646E] mb-1 font-semibold">Identified Profile</span>
+                        <div className="flex items-center gap-2">
+                            <span className="text-xs text-[#527475]">✦</span>
+                            <span className="font-onest text-sm font-medium text-[#1A1A1A]">{analysis.gender}</span>
+                        </div>
+                    </div>
+                )}
+
                 {/* Skin Tone */}
                 <div className="p-3 rounded-[6px] bg-[#F0F1EF] border border-[#DADADE] flex flex-col">
                     <span className="font-exo2 text-[10px] uppercase tracking-wider text-[#64646E] mb-1 font-semibold">Skin Tone</span>

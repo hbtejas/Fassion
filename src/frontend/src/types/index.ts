@@ -14,6 +14,7 @@ export interface ImageResult {
 
 
 export interface SkinToneBodyAnalysis {
+    gender?: string;
     skin_tone: string;
     undertone: string;
     flattering_colors: string[];
