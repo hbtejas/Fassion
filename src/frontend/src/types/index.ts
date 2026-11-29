@@ -68,6 +68,7 @@ export interface SessionDataResponse {
 export interface WardrobeItem {
     id: number | string;
     label: string;
+    name?: string;
     image_url: string;
     bbox: [number, number, number, number] | null;
 }

@@ -144,7 +144,7 @@ def get_wardrobe(qdrant_client: QdrantClient = Depends(get_qdrant_client)):
     try:
         points, _ = qdrant_client.scroll(
             collection_name=settings.collection_name,
-            limit=200,
+            limit=1000,
             with_payload=True,
         )
         items = []
@@ -152,6 +152,7 @@ def get_wardrobe(qdrant_client: QdrantClient = Depends(get_qdrant_client)):
             items.append({
                 "id": p.id,
                 "label": p.payload.get("label", "Fashion Item"),
+                "name": p.payload.get("name") or p.payload.get("label", "Fashion Item"),
                 "image_url": p.payload.get("image_url"),
                 "bbox": p.payload.get("bbox"),
             })
