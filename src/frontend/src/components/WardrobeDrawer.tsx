@@ -57,6 +57,7 @@ export default function WardrobeDrawer({
 }: WardrobeDrawerProps) {
   const [items, setItems] = useState<WardrobeItem[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
+  const [visibleLimit, setVisibleLimit] = useState(24);
   const [loading, setLoading] = useState(false);
   const [seeding, setSeeding] = useState(false);
   const [seedMsg, setSeedMsg] = useState<string | null>(null);
@@ -175,11 +176,10 @@ export default function WardrobeDrawer({
             <button
               onClick={() => { setShowAddPanel((v) => !v); setAddSuccess(null); setAddError(null); }}
               title="Add new clothing"
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-onest font-medium transition-all cursor-pointer ${
-                showAddPanel
-                  ? "bg-[#1A1A1A] text-[#FFFFFF]"
-                  : "bg-[#F0F1EF] text-[#1A1A1A] hover:bg-[#E4E0D5] border border-[#DADADE]"
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-onest font-medium transition-all cursor-pointer ${showAddPanel
+                ? "bg-[#1A1A1A] text-[#FFFFFF]"
+                : "bg-[#F0F1EF] text-[#1A1A1A] hover:bg-[#E4E0D5] border border-[#DADADE]"
+                }`}
             >
               <span>{showAddPanel ? "✕" : "+"}</span>
               {showAddPanel ? "Close" : "Add Item"}
@@ -204,11 +204,10 @@ export default function WardrobeDrawer({
               onDragLeave={() => setDragOver(false)}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`relative w-full h-32 rounded-[6px] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all select-none ${
-                dragOver
-                  ? "border-[#527475] bg-[#E4E0D5]/50"
-                  : "border-[#DADADE] hover:border-[#527475] bg-[#F0F1EF]"
-              }`}
+              className={`relative w-full h-32 rounded-[6px] border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all select-none ${dragOver
+                ? "border-[#527475] bg-[#E4E0D5]/50"
+                : "border-[#DADADE] hover:border-[#527475] bg-[#F0F1EF]"
+                }`}
             >
               {addPreview ? (
                 <img
@@ -295,11 +294,10 @@ export default function WardrobeDrawer({
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1 rounded-[5px] font-onest text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${
-                selectedCategory === cat
-                  ? "bg-[#1A1A1A] text-[#FFFFFF]"
-                  : "bg-[#F0F1EF] text-[#44464A] hover:bg-[#E4E0D5] border border-[#DADADE]"
-              }`}
+              className={`px-3 py-1 rounded-[5px] font-onest text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${selectedCategory === cat
+                ? "bg-[#1A1A1A] text-[#FFFFFF]"
+                : "bg-[#F0F1EF] text-[#44464A] hover:bg-[#E4E0D5] border border-[#DADADE]"
+                }`}
             >
               {cat}
             </button>
@@ -322,34 +320,50 @@ export default function WardrobeDrawer({
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3">
-              {filteredItems.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] p-2.5 flex flex-col group relative shadow-sm hover:border-[#527475] transition-all"
-                >
-                  <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
-                    <img
-                      src={getRealisticWardrobeImage(item.image_url, item.label)}
-                      alt={item.label}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
-                      }}
-                    />
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                {filteredItems.slice(0, visibleLimit).map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] p-2.5 flex flex-col group relative shadow-sm hover:border-[#527475] transition-all"
+                  >
+                    <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
+                      <img
+                        src={getRealisticWardrobeImage(item.image_url, item.label)}
+                        alt={item.label}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src =
+                            REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
+                        }}
+                      />
+                    </div>
+                    <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
+                    <span className="font-exo2 text-[10px] text-[#64646E] truncate">#{String(item.id).slice(0, 8)}</span>
+                    <button
+                      type="button"
+                      onClick={() => { onSelectItem(item); onClose(); }}
+                      className="mt-2 w-full py-1.5 rounded-[6px] bg-[#F0F1EF] hover:bg-[#1A1A1A] text-[11px] font-onest font-medium text-[#1A1A1A] hover:text-[#FFFFFF] border border-[#DADADE] hover:border-[#1A1A1A] transition-all cursor-pointer"
+                    >
+                      ✦ Style Piece
+                    </button>
                   </div>
-                  <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
-                  <span className="font-exo2 text-[10px] text-[#64646E] truncate">#{String(item.id).slice(0, 8)}</span>
+                ))}
+              </div>
+
+              {visibleLimit < filteredItems.length && (
+                <div className="flex justify-center pt-1">
                   <button
                     type="button"
-                    onClick={() => { onSelectItem(item); onClose(); }}
-                    className="mt-2 w-full py-1.5 rounded-[6px] bg-[#F0F1EF] hover:bg-[#1A1A1A] text-[11px] font-onest font-medium text-[#1A1A1A] hover:text-[#FFFFFF] border border-[#DADADE] hover:border-[#1A1A1A] transition-all cursor-pointer"
+                    onClick={() => setVisibleLimit((prev) => Math.min(prev + 30, filteredItems.length))}
+                    className="px-4 py-2 rounded-[6px] bg-[#1A1A1A] hover:bg-[#527475] text-[#FFFFFF] font-onest text-[11px] font-medium tracking-wide uppercase transition-colors"
                   >
-                    ✦ Style Piece
+                    Show More ({visibleLimit} of {filteredItems.length})
                   </button>
                 </div>
-              ))}
+              )}
             </div>
           )}
         </div>

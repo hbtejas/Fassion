@@ -62,6 +62,7 @@ def agent_node(state: State) -> dict:
             model=settings.llm_model,
             response_model=AgentResponse,
             max_retries=1,
+            timeout=12,
             messages=[{
                 "role": "system",
                 "content": prompt
@@ -72,6 +73,7 @@ def agent_node(state: State) -> dict:
         try:
             res = completion(
                 model=settings.llm_model,
+                timeout=8,
                 messages=[{"role": "system", "content": prompt}, *conversations],
             )
             content_text = res.choices[0].message.content or "Here are my styling recommendations for your occasion!"

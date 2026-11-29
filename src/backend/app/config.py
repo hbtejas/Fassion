@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    llm_model: str = "gpt-4.1"
+    llm_model: str = "gemini/gemini-flash-lite-latest"
     vton_model: str = "gemini-3-pro-image-preview"
     qdrant_url: str = "http://localhost:6333"
     collection_name: str = "ctl_dataset_train_sample_500"

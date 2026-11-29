@@ -20,6 +20,7 @@ export default function DashboardPage() {
   const { user, isAdmin } = useAuth();
   const [wardrobeItems, setWardrobeItems] = useState<WardrobeItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(36);
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<"overview" | "wardrobe" | "tips">("overview");
 
@@ -210,33 +211,49 @@ export default function DashboardPage() {
                 <div className="w-6 h-6 rounded-full border-2 border-[#1A1A1A] border-t-transparent animate-spin" />
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                {wardrobeItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="p-2.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] hover:border-[#527475] shadow-sm transition-all flex flex-col group"
-                  >
-                    <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
-                      <img
-                        src={getRealisticWardrobeImage(item.image_url, item.label)}
-                        alt={item.label}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src =
-                            REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
-                        }}
-                      />
-                    </div>
-                    <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
-                    <span className="font-exo2 text-[10px] text-[#64646E]">#{String(item.id).slice(0, 8)}</span>
-                    <Link
-                      href="/app"
-                      className="mt-2 py-1 rounded-[6px] bg-[#F0F1EF] hover:bg-[#1A1A1A] hover:text-[#FFFFFF] text-[10px] font-onest font-medium text-center text-[#1A1A1A] border border-[#DADADE] hover:border-[#1A1A1A] transition-colors"
+              <div className="space-y-6">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                  {wardrobeItems.slice(0, visibleCount).map((item) => (
+                    <div
+                      key={item.id}
+                      className="p-2.5 rounded-[16px] bg-[#FFFFFF] border border-[#DADADE] hover:border-[#527475] shadow-sm transition-all flex flex-col group"
                     >
-                      Style with AI
-                    </Link>
+                      <div className="w-full h-32 rounded-[6px] bg-[#F0F1EF] overflow-hidden mb-2">
+                        <img
+                          src={getRealisticWardrobeImage(item.image_url, item.label)}
+                          alt={item.label}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src =
+                              REALISTIC_CATEGORY_FALLBACKS[item.label] || REALISTIC_CATEGORY_FALLBACKS["default"];
+                          }}
+                        />
+                      </div>
+                      <span className="font-onest text-xs font-medium text-[#1A1A1A] truncate">{item.label}</span>
+                      <span className="font-exo2 text-[10px] text-[#64646E]">#{String(item.id).slice(0, 8)}</span>
+                      <Link
+                        href="/app"
+                        className="mt-2 py-1 rounded-[6px] bg-[#F0F1EF] hover:bg-[#1A1A1A] hover:text-[#FFFFFF] text-[10px] font-onest font-medium text-center text-[#1A1A1A] border border-[#DADADE] hover:border-[#1A1A1A] transition-colors"
+                      >
+                        Style with AI
+                      </Link>
+                    </div>
+                  ))}
+                </div>
+
+                {visibleCount < wardrobeItems.length && (
+                  <div className="flex justify-center pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => Math.min(prev + 48, wardrobeItems.length))}
+                      className="px-6 py-2.5 rounded-[6px] bg-[#1A1A1A] hover:bg-[#527475] text-[#FFFFFF] font-onest text-xs font-medium tracking-wider uppercase transition-all shadow-sm cursor-pointer"
+                    >
+                      Load More Pieces ({visibleCount} of {wardrobeItems.length})
+                    </button>
                   </div>
-                ))}
+                )}
               </div>
             )}
           </div>

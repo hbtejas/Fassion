@@ -98,11 +98,10 @@ export const EditorialShowcase: React.FC<EditorialShowcaseProps> = ({ className 
             <button
               key={item.id}
               onClick={() => setActiveLookIndex(idx)}
-              className={`h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
-                activeLookIndex === idx
-                  ? "w-5 bg-[#FFFFFF]"
-                  : "w-1.5 bg-[#FFFFFF]/40 hover:bg-[#FFFFFF]/70"
-              }`}
+              className={`h-1.5 transition-all duration-300 rounded-full cursor-pointer ${activeLookIndex === idx
+                ? "w-5 bg-[#FFFFFF]"
+                : "w-1.5 bg-[#FFFFFF]/40 hover:bg-[#FFFFFF]/70"
+                }`}
               title={`Switch to ${item.title}`}
               aria-label={`Look ${idx + 1}`}
             />
