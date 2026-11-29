@@ -29,7 +29,7 @@ const EDITORIAL_LOOKS: Look[] = [
     title: "MONOCHROME ESSENCE",
     subtitle: "Precision tailoring in pure obsidian & ivory.",
     tag: "Minimalist Cut",
-    image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85",
+    image: "https://images.unsplash.com/photo-1539109136-85eda5ef3509?auto=format&fit=crop&w=1200&q=85",
     season: "Capsule Lookbook",
   },
   {
@@ -40,15 +40,6 @@ const EDITORIAL_LOOKS: Look[] = [
     tag: "Atelier Haute",
     image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200&q=85",
     season: "Couture Edition",
-  },
-  {
-    id: "look-4",
-    number: "04",
-    title: "MILANO RUNWAY ATELIER",
-    subtitle: "Architectural symmetry meets luxury tailoring.",
-    tag: "Milano Fashion",
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=85",
-    season: "Milano Fall/Winter",
   },
 ];
 
@@ -84,12 +75,6 @@ export const EditorialShowcase: React.FC<EditorialShowcaseProps> = ({ className 
           key={look.id}
           src={look.image}
           alt={look.title}
-          onError={(e) => {
-            const target = e.currentTarget;
-            if (target.src !== "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85") {
-              target.src = "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85";
-            }
-          }}
           className="w-full h-full object-cover object-top transition-all duration-700 ease-out group-hover:scale-[1.03] filter brightness-[0.98] contrast-[1.02]"
         />
 

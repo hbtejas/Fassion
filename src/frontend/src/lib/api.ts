@@ -91,9 +91,9 @@ export async function getSession(sessionId: string): Promise<SessionDataResponse
     return response.json();
 }
 
-export async function getWardrobe(limit: number = 1000): Promise<{ items: import("@/types").WardrobeItem[]; total: number }> {
+export async function getWardrobe(): Promise<{ items: import("@/types").WardrobeItem[]; total: number }> {
     try {
-        const response = await fetch(`${API_BASE_URL}/wardrobe?limit=${limit}`, {
+        const response = await fetch(`${API_BASE_URL}/wardrobe`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",

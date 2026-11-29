@@ -140,11 +140,11 @@ def get_session(session_id: str):
 
 
 @app.get("/wardrobe")
-def get_wardrobe(limit: int = 1500, qdrant_client: QdrantClient = Depends(get_qdrant_client)):
+def get_wardrobe(qdrant_client: QdrantClient = Depends(get_qdrant_client)):
     try:
         points, _ = qdrant_client.scroll(
             collection_name=settings.collection_name,
-            limit=limit,
+            limit=200,
             with_payload=True,
         )
         items = []
